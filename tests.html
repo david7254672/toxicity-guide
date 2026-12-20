@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toxicity guide tests</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 16px; }
+.pass { color: #0a6b2d; } .fail { color: #a01212; font-weight: 700; }
+pre { white-space: pre-wrap; background: #f3f3f3; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>Tests</h1>
+<p id="summary">Running…</p>
+<ol id="out"></ol>
+<script src="engine.js"></script>
+<script>
+(async function () {
+  const E = window.Engine;
+  const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r; });
+  const json = f => get('data/' + f).then(r => r.json());
+  const [sources, toxicities, protocols, classes] = await Promise.all(
+    ['sources.json', 'toxicities.json', 'protocol-rules.json', 'class-rules.json'].map(json));
+  const data = { sources, toxicities, protocols, classes };
+  const results = [];
+  const test = async (name, fn) => {
+    try { await fn(); results.push([name, true]); }
+    catch (e) { results.push([name, false, e.message]); }
+  };
+  const eq = (a, b, msg) => { if (a !== b) throw new Error((msg || '') + ' expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); };
+  const ok = (c, msg) => { if (!c) throw new Error(msg || 'not true'); };
+  const P = 'LUAVPPPMB';
+  const act = (tox, level, drug) => {
+    const row = E.drugActions(data, P, tox, level).find(r => r.drug.id === drug);
+    ok(row, 'no row for ' + drug);
+    return row.items;
+  };
+
+  await test('Data passes every check (sources, statuses, drugs, levels)', () => {
+    const errs = E.validate(data);
+    ok(!errs.length, errs.join('\n'));
+  });
+
+  await test('Every drug appears in every result, with at least one item (all protocols)', () => {
+    for (const [pid, p] of Object.entries(protocols)) for (const tid of Object.keys(toxicities.toxicities)) {
+      for (const l of E.levelsFor(data, tid, pid)) {
+        const rows = E.drugActions(data, pid, tid, l.key);
+        eq(rows.length, p.drugs.length, pid + ' ' + tid + '/' + l.key + ' rows');
+        rows.forEach(r => ok(r.items.length > 0, pid + ' ' + tid + '/' + l.key + '/' + r.drug.id + ' empty'));
+      }
+    }
+  });
+
+  await test('Every shown item has a status, and a source unless it is a no-rule or needs-source line', () => {
+    for (const pid of Object.keys(protocols)) for (const tid of Object.keys(toxicities.toxicities)) {
+      for (const l of E.levelsFor(data, tid, pid)) {
+        for (const r of E.drugActions(data, pid, tid, l.key)) for (const it of r.items) {
+          ok(E.STATUSES.includes(it.status), pid + ' ' + tid + ' bad status');
+          if (!it.src) ok(it.status === 'no_rule' || it.status === 'needs_source', pid + ' ' + tid + ' missing source');
+        }
+        for (const m of E.management(data, pid, tid, l.key)) ok(E.STATUSES.includes(m.status), pid + ' ' + tid + ' management status');
+      }
+    }
+  });
+
+  await test('Nothing is marked checked by David', () => {
+    const txt = JSON.stringify(data);
+    ok(!/"checked":\s*true/.test(txt), 'found checked: true');
+  });
+
+  // Boundaries from HANDOFF.md
+  const crcl = v => E.classifyLab(data, 'renal', P, { crcl: v });
+  await test('CrCl 60 → 60 or more', () => eq(crcl(60), 'gte60'));
+  await test('CrCl 59.9 → 45 to under 60', () => eq(crcl(59.9), '45to60'));
+  await test('CrCl 45 → 45 to under 60', () => eq(crcl(45), '45to60'));
+  await test('CrCl 44.9 → under 45', () => eq(crcl(44.9), 'lt45'));
+  const cbc = (anc, plt) => E.classifyLab(data, 'cbc', P, { anc, plt });
+  await test('ANC 1.5 and platelets 100 → meets', () => eq(cbc(1.5, 100), 'meets'));
+  await test('ANC 1.49 with normal platelets → below', () => eq(cbc(1.49, 250), 'below'));
+  await test('Platelets 99 with normal ANC → below', () => eq(cbc(3, 99), 'below'));
+  await test('One count entered and low → below; one entered and normal → no band yet', () => {
+    eq(E.classifyLab(data, 'cbc', P, { anc: 1.2 }), 'below');
+    eq(E.classifyLab(data, 'cbc', P, { anc: 2 }), null);
+  });
+
+  // Decisions from the PDF re-read
+  await test('CrCl under 45: CISplatin and pemetrexed held; CARBOplatin not held (misreading fixed)', () => {
+    eq(act('renal', 'lt45', 'cisplatin')[0].action, 'Hold');
+    eq(act('renal', 'lt45', 'pemetrexed')[0].action, 'Hold');
+    const c = act('renal', 'lt45', 'carboplatin')[0];
+    eq(c.action, 'Your call'); ok(c.choice, 'should be flagged as Claude\'s choice');
+  });
+  await test('CrCl 45 to under 60: CISplatin 80%, pemetrexed 100%', () => {
+    eq(act('renal', '45to60', 'cisplatin')[0].action, '80%');
+    eq(act('renal', '45to60', 'pemetrexed')[0].action, '100%');
+  });
+  await test('Mucositis grade 3–4: pemetrexed 50%, CISplatin 100%, CARBOplatin your call', () => {
+    eq(act('mouth', '3-4', 'pemetrexed')[0].action, '50%');
+    eq(act('mouth', '3-4', 'cisplatin')[0].action, '100%');
+    eq(act('mouth', '3-4', 'carboplatin')[0].action, 'Your call');
+  });
+  await test('Neuropathy grade 2: CISplatin is your call, not "Consider change"', () => {
+    const it = act('nerve', '2', 'cisplatin')[0];
+    eq(it.action, 'Your call'); ok(it.choice);
+  });
+  await test('Hearing grades 1 and 2: CISplatin is your call', () => {
+    eq(act('ear', '1', 'cisplatin')[0].action, 'Your call');
+    eq(act('ear', '2', 'cisplatin')[0].action, 'Your call');
+  });
+  await test('Grade 3 fatigue: chemo delays; pembrolizumab delays with a flagged choice', () => {
+    eq(act('fatigue', '3', 'pemetrexed')[0].action, 'Delay');
+    const pem = act('fatigue', '3', 'pembrolizumab')[0];
+    eq(pem.action, 'Delay'); ok(pem.choice);
+  });
+  await test('Grade 1–2 symptoms without rules: your call for every drug', () => {
+    for (const d of ['pembrolizumab', 'pemetrexed', 'cisplatin', 'carboplatin']) eq(act('taste', '2', d)[0].action, 'Your call', d);
+  });
+  await test('Diarrhea: pembrolizumab continue / hold / hold / stop by grade', () => {
+    eq(act('gi', '1', 'pembrolizumab')[0].action, 'Continue');
+    eq(act('gi', '2', 'pembrolizumab')[0].action, 'Hold');
+    eq(act('gi', '3', 'pembrolizumab')[0].action, 'Hold');
+    eq(act('gi', '4', 'pembrolizumab')[0].action, 'Stop');
+  });
+  await test('Rash grade 3–4: pembrolizumab hold or stop, plus discontinue if SJS', () => {
+    const items = act('skin', '3-4', 'pembrolizumab');
+    eq(items.length, 2);
+    eq(items[0].action, 'Hold or stop');
+    eq(items[1].action, 'Stop'); ok(items[1].condition);
+  });
+  await test('Hypophysitis grade 2–4: chemo general rule shown only "if grade 3 or higher"', () => {
+    const it = act('hypophysitis', '2-4', 'pemetrexed')[0];
+    eq(it.action, 'Delay'); eq(it.condition, 'If grade 3 or higher');
+  });
+  await test('Immune nephritis: chemo points to the CrCl table; pembrolizumab follows SCIMMUNE', () => {
+    eq(act('nephritis', '3-4', 'cisplatin')[0].action, 'Use CrCl table');
+    eq(act('nephritis', '2', 'pembrolizumab')[0].action, 'Hold');
+  });
+  await test('Low counts: chemo delays; pembrolizumab is your call', () => {
+    eq(act('cbc', 'below', 'carboplatin')[0].action, 'Delay');
+    eq(act('cbc', 'below', 'pembrolizumab')[0].action, 'Your call');
+  });
+  // Re-read pass, 20 Dec 2026
+  await test('Every sourced line now has a page or locator', () => {
+    const missing = [];
+    for (const [tid, t] of Object.entries(data.toxicities.toxicities)) {
+      if (t.grading && t.grading.src && !t.grading.src.page) missing.push(tid + ' grading');
+      for (const [k, items] of Object.entries(t.management || {}))
+        items.forEach((it, i) => { if (it.src && !it.src.page) missing.push(tid + ' ' + k + '[' + i + ']'); });
+    }
+    ok(!missing.length, missing.join(', '));
+  });
+  await test('Unreachable sources (COSTaRS, Ontario Health, case report) are no longer cited', () => {
+    for (const id of ['COSTARS', 'OH_DYSGEUSIA', 'ZINC_COPPER']) ok(!data.sources[id], id);
+  });
+  await test('Nausea grade 3–4 covers grade 4 vomiting and keeps the chemo delay', () => {
+    const lv = E.findLevel(data, 'nausea', P, '3');
+    eq(JSON.stringify(lv.grades), '[3,4]');
+    eq(act('nausea', '3', 'cisplatin')[0].action, 'Delay');
+    ok(E.management(data, P, 'nausea', '2').some(it => it.src && it.src.id === 'SCNAUSEA' && it.src.page === 5));
+  });
+  await test('Hearing grade 2: switching to carboplatin is not invented', () => {
+    const items = E.management(data, P, 'ear', '2');
+    ok(items.some(it => it.status === 'no_rule' && !it.src), 'no "No rule" line');
+    ok(!items.some(it => it.status === 'needs_source'), 'unsourced step still shown');
+  });
+  await test('Neuropathy grade 2: ASCO and BC guidance both shown; conflict flagged', () => {
+    const items = E.management(data, P, 'nerve', '2');
+    const bc = items.find(it => it.src && it.src.id === 'BCSMG_NEUROPATHY' && it.status === 'interpretation');
+    ok(bc && bc.choice, 'BC line not flagged');
+  });
+  await test('ANC grading trap cites CTCAE v6.0 p170', () => {
+    const it = E.management(data, P, 'cbc', 'below').find(x => x.label === 'Grading trap');
+    eq(it.src.page, 170);
+  });
+
+
+  // New protocols, 20 Dec 2026
+  const actP = (pid, tox, level, drug) => {
+    const row = E.drugActions(data, pid, tox, level).find(r => r.drug.id === drug);
+    ok(row, pid + ': no row for ' + drug);
+    return row.items;
+  };
+  const lab = (pid, tox, v) => E.classifyLab(data, tox, pid, v);
+  await test('BRAJACT counts: worst band wins; both counts needed to clear', () => {
+    eq(lab('BRAJACT', 'cbc', { anc: 1.5, plt: 90 }), 'meets');
+    eq(lab('BRAJACT', 'cbc', { anc: 1.49, plt: 200 }), 'mid');
+    eq(lab('BRAJACT', 'cbc', { anc: 2, plt: 89 }), 'mid');
+    eq(lab('BRAJACT', 'cbc', { anc: 1.2, plt: 60 }), 'low');
+    eq(lab('BRAJACT', 'cbc', { anc: 0.99, plt: 200 }), 'low');
+    eq(lab('BRAJACT', 'cbc', { anc: 2 }), null);
+    eq(lab('BRAJACT', 'cbc', { anc: 0.8 }), 'low');
+  });
+  await test('BRAJACT middle band: AC 75%, PACLitaxel 150 mg/m²', () => {
+    eq(actP('BRAJACT', 'cbc', 'mid', 'doxorubicin')[0].action, '75%');
+    eq(actP('BRAJACT', 'cbc', 'mid', 'cyclophosphamide')[0].action, '75%');
+    eq(actP('BRAJACT', 'cbc', 'mid', 'paclitaxel')[0].action, '150 mg/m²');
+  });
+  await test('BRAJACT severe paclitaxel reaction: stop, flagged as Claude\'s choice', () => {
+    const it = actP('BRAJACT', 'infusion', 'severe', 'paclitaxel')[0];
+    eq(it.action, 'Stop'); ok(it.choice);
+    eq(actP('BRAJACT', 'infusion', 'severe', 'doxorubicin')[0].action, 'Your call');
+  });
+  await test('FOLFOX ANC: hold under 1.2; grade 4 omits the push', () => {
+    for (const pid of ['GIAJFFOX', 'GIFOLFOX']) {
+      eq(lab(pid, 'anc', { anc: 1.2 }), 'g1'); eq(lab(pid, 'anc', { anc: 1.19 }), 'g2');
+      eq(lab(pid, 'anc', { anc: 0.5 }), 'g3'); eq(lab(pid, 'anc', { anc: 0.49 }), 'g4');
+      eq(actP(pid, 'anc', 'g2', 'oxaliplatin')[0].action, 'Hold');
+      eq(actP(pid, 'anc', 'g3', 'oxaliplatin')[0].action, 'Hold, then −1 level');
+      eq(actP(pid, 'anc', 'g3', 'fluorouracil')[0].action, 'Hold');
+      ok(/omit/.test(actP(pid, 'anc', 'g4', 'fluorouracil')[0].action));
+    }
+  });
+  await test('FOLFOX differences: infusion levels and how long to wait', () => {
+    ok(/1900 → 1500/.test(actP('GIAJFFOX', 'anc', 'g4', 'fluorouracil')[0].detail));
+    ok(/2000 → 1600/.test(actP('GIFOLFOX', 'anc', 'g4', 'fluorouracil')[0].detail));
+    ok(/up to 4 times/.test(actP('GIAJFFOX', 'plt', 'g2', 'oxaliplatin')[0].detail));
+    ok(/up to 2 times/.test(actP('GIFOLFOX', 'plt', 'g2', 'oxaliplatin')[0].detail));
+    eq(actP('GIAJFFOX', 'plt', 'g4', 'oxaliplatin')[0].action, 'Hold, then −2 levels');
+  });
+  await test('FOLFOX neuropathy: grade 2 persistent drops a level; grade 3 persistent stops; 5-FU has no rule', () => {
+    const g2 = actP('GIAJFFOX', 'nerve', '2', 'oxaliplatin');
+    eq(g2.length, 2); eq(g2[1].action, '−1 level'); ok(g2[1].condition);
+    const g34 = actP('GIAJFFOX', 'nerve', '3-4', 'oxaliplatin').map(i => i.action);
+    eq(JSON.stringify(g34), JSON.stringify(['−1 level', 'Discontinue', 'Discontinue']));
+    eq(actP('GIAJFFOX', 'nerve', '2', 'fluorouracil')[0].action, 'Your call');
+  });
+  await test('FOLFOX diarrhea grade 3: oxaliplatin same level, fluorouracil down one', () => {
+    eq(actP('GIFOLFOX', 'gi', '3', 'oxaliplatin')[0].action, 'Hold');
+    eq(actP('GIFOLFOX', 'gi', '3', 'fluorouracil')[0].action, 'Hold, then −1 level');
+  });
+  await test('Fluorouracil and capecitabine: stop for cardiac symptoms', () => {
+    eq(actP('GIAJFFOX', 'cardiac', 'any', 'fluorouracil')[0].action, 'Stop');
+    eq(actP('GIAJCAP', 'cardiac', 'any', 'capecitabine')[0].action, 'Stop');
+    eq(actP(P, 'cardiac', 'any', 'cisplatin')[0].action, 'Your call');
+  });
+  await test('GIAJCAP counts and kidney bands', () => {
+    eq(lab('GIAJCAP', 'cbc', { anc: 1.5, plt: 75 }), 'meets');
+    eq(lab('GIAJCAP', 'cbc', { anc: 1.6, plt: 74 }), 'b2');
+    eq(lab('GIAJCAP', 'cbc', { anc: 1.2, plt: 30 }), 'b3');
+    eq(lab('GIAJCAP', 'cbc', { anc: 0.4, plt: 200 }), 'b4');
+    eq(lab('GIAJCAP', 'renal', { crcl: 50.1 }), 'gt50');
+    eq(lab('GIAJCAP', 'renal', { crcl: 50 }), '30to50');
+    eq(lab('GIAJCAP', 'renal', { crcl: 30 }), '30to50');
+    eq(lab('GIAJCAP', 'renal', { crcl: 29.9 }), 'lt30');
+    eq(actP('GIAJCAP', 'renal', '30to50', 'capecitabine')[0].action, '75%');
+  });
+  await test('GIAJCAP general table: grade split shown with conditions', () => {
+    const m = actP('GIAJCAP', 'mouth', '0-2', 'capecitabine');
+    eq(m.length, 2); eq(m[0].action, '100%'); eq(m[0].condition, 'If grade 0 to 1');
+    eq(m[1].action, 'Delay'); eq(m[1].condition, 'If grade 2');
+    eq(actP('GIAJCAP', 'taste', '2', 'capecitabine')[0].action, 'Delay');
+    eq(actP('GIAJCAP', 'handfoot', '3', 'capecitabine')[0].action, 'Delay');
+  });
+  await test('LUAVPPPMB general rule unchanged by the grade-range change', () => {
+    const it = act('hypophysitis', '2-4', 'pemetrexed')[0];
+    eq(it.condition, 'If grade 3 or higher');
+  });
+  await test('Protocol lists hide lab pages a protocol does not use', () => {
+    const all = E.searchToxicities(data, '');
+    const lu = E.listFor(data, P, all), fx = E.listFor(data, 'GIFOLFOX', all);
+    ok(lu.includes('cbc') && !lu.includes('anc'), 'LUAVPPPMB');
+    ok(fx.includes('anc') && fx.includes('plt') && fx.includes('cbc') && fx.includes('renal'), 'GIFOLFOX shows notes');
+    eq(E.coverage(data, 'GIFOLFOX', 'renal'), 'No table in this protocol');
+  });
+
+  await test('Infusion reaction severe: pembrolizumab stop (protocol p4)', () => {
+    const it = act('infusion', 'severe', 'pembrolizumab')[0];
+    eq(it.action, 'Stop'); eq(it.src.page, 4);
+  });
+
+  // Search
+  await test('Symptom search finds aliases', () => {
+    const s = q => E.searchToxicities(data, q);
+    ok(s('creatinine').includes('renal') && s('creatinine').includes('nephritis'), 'creatinine');
+    ok(s('dysgeusia').includes('taste'), 'dysgeusia');
+    ok(s('ALT').includes('liver'), 'ALT');
+    ok(s('myocarditis').includes('other-immune'), 'myocarditis');
+    eq(s('zzzz').length, 0);
+  });
+  await test('Protocol search by code and by drug', () => {
+    eq(E.searchProtocols(data, 'luavpp')[0], P);
+    eq(E.searchProtocols(data, 'pemetrexed')[0], P);
+  });
+
+  // Privacy and offline
+  await test('App code uses no storage, cookies or URL parameters', async () => {
+    for (const f of ['app.js', 'engine.js', 'sw.js']) {
+      const src = await get(f).then(r => r.text());
+      const code = src.replace(/\/\/.*$/gm, '');
+      for (const bad of ['localStorage', 'sessionStorage', 'indexedDB', 'document.cookie', 'location.search', 'URLSearchParams', 'location.hash'])
+        ok(!code.includes(bad), f + ' uses ' + bad);
+    }
+  });
+  await test('Every file in the offline list loads', async () => {
+    const src = await get('sw.js').then(r => r.text());
+    const files = JSON.parse(src.match(/const FILES = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
+    for (const f of files) await get(f);
+    for (const f of ['index.html', 'app.js', 'engine.js', 'app.css', 'data/toxicities.json']) ok(files.includes(f), f + ' not cached');
+  });
+
+  const out = document.getElementById('out');
+  out.innerHTML = results.map(([n, pass, msg]) =>
+    '<li class="' + (pass ? 'pass' : 'fail') + '">' + (pass ? 'PASS ' : 'FAIL ') + n + (msg ? '<pre>' + msg.replace(/</g, '&lt;') + '</pre>' : '') + '</li>').join('');
+  const failed = results.filter(r => !r[1]).length;
+  document.getElementById('summary').textContent = (results.length - failed) + ' passed, ' + failed + ' failed';
+  document.title = failed ? 'FAIL' : 'PASS';
+})().catch(e => { document.getElementById('summary').textContent = 'Error: ' + e.message; document.title = 'ERROR'; });
+</script>
+</body>
+</html>

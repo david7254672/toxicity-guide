@@ -1,0 +1,2751 @@
+{
+ "groups": [
+  "Mouth, stomach and bowel",
+  "Skin and infusion",
+  "Lungs, energy and nerves",
+  "Hormones",
+  "Blood tests",
+  "Other"
+ ],
+ "toxicities": {
+  "gi": {
+   "name": "Diarrhea or colitis",
+   "group": "Mouth, stomach and bowel",
+   "aliases": [
+    "diarrhea",
+    "diarrhoea",
+    "colitis",
+    "enterocolitis",
+    "stools",
+    "loose stools",
+    "bowel"
+   ],
+   "prompt": "How many stools a day over baseline?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "5, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Fewer than 4 stools a day over baseline, or colitis without symptoms"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "4 to 6 a day over baseline, limits instrumental ADL, abdominal pain, or mucus or blood in stool"
+    },
+    {
+     "key": "3",
+     "label": "Grade 3",
+     "grades": [
+      3
+     ],
+     "definition": "7 or more a day over baseline, incontinence, ileus, fever, limits self-care, or colitis with severe pain needing admission"
+    },
+    {
+     "key": "4",
+     "label": "Grade 4",
+     "grades": [
+      4
+     ],
+     "definition": "Life-threatening colitis or perforation"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Treat",
+      "text": "Antidiarrheal. Nursing management by the BC Cancer diarrhea guideline, with a follow-up call the next business day.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Work up",
+      "text": "Stool cultures including C. difficile toxin. Gastroenterology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 mg/kg/day PO now if there are colitis symptoms (pain, blood in stool). Diarrhea alone: start if it lasts beyond 2 to 3 days (1 to 2 days on combination checkpoint inhibitors) or recurs.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Also",
+      "text": "Antidiarrheal. Consider prophylactic antibiotics for opportunistic infections.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "No better within 72 hours: treat as grade 3 to 4.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Recovery",
+      "text": "At grade 1 or less: if a steroid was used, taper over at least 4 to 6 weeks before resuming.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3": [
+     {
+      "label": "First",
+      "text": "Rule out bowel perforation. If perforated, do not give corticosteroids.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Work up",
+      "text": "Gastroenterology consult. Consider endoscopy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Also",
+      "text": "Prophylactic antibiotics for opportunistic infections.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "No response in 1 to 5 days, or recurs: consider inFLIXimab, then vedolizumab if refractory. Keep watching for perforation or peritonitis.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Recovery",
+      "text": "At grade 1 or less: taper over 4 to 6 weeks before resuming.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ],
+    "4": [
+     {
+      "label": "First",
+      "text": "Rule out bowel perforation. If perforated, do not give corticosteroids.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Work up",
+      "text": "Gastroenterology consult. Consider endoscopy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV. Taper over 4 to 6 weeks.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Also",
+      "text": "Prophylactic antibiotics for opportunistic infections.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "No response in 1 to 5 days, or recurs: consider inFLIXimab, then vedolizumab if refractory. Keep watching for perforation or peritonitis.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "nausea": {
+   "name": "Nausea or vomiting",
+   "group": "Mouth, stomach and bowel",
+   "aliases": [
+    "nausea",
+    "vomiting",
+    "emesis",
+    "sick",
+    "queasy"
+   ],
+   "prompt": "Is the patient eating and drinking? What treatment has the vomiting needed?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": "69, 82"
+    },
+    "status": "unchecked",
+    "note": "Nausea p69 and vomiting p82. Version 5 nausea grade 2 does not include 'IV intervention indicated'. Vomiting counts (1 to 2, 3 to 5, 6 or more a day) come from CTCAE v4.03; versions 5 and 6 grade vomiting by the treatment needed."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Nausea: less appetite, eating habits unchanged. Vomiting: no treatment needed."
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Nausea: eating less without significant weight loss, dehydration or malnutrition, or IV fluids needed. Vomiting: outpatient IV fluids or medical treatment needed."
+    },
+    {
+     "key": "3",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Nausea: not enough calories or fluid by mouth; tube feeding, TPN or admission needed. Vomiting: tube feeding, TPN or admission needed. Grade 4 vomiting is life-threatening."
+    }
+   ],
+   "management": {
+    "*": [
+     {
+      "label": "Immunotherapy",
+      "text": "Steroids are not recommended as antiemetics for immunotherapy.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ],
+    "1": [
+     {
+      "label": "Teach",
+      "text": "How to take the antiemetics, with dose and schedule. Rule out other causes.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Self-care",
+      "text": "Small bland meals served cool, sip fluids through the day but not with meals, sit up 30 to 60 minutes after eating, and wait 30 to 60 minutes after an antiemetic before eating.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": "2, 3"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Review",
+      "text": "Stop medications that may cause or worsen nausea, with the physician and pharmacist.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Urgency",
+      "text": "Medical attention within 24 hours. The same applies to nausea or vomiting not settling after 24 hours.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Look for a cause",
+      "text": "Bowel obstruction, gastroparesis, gastritis, medications (such as pain medications or bronchodilators), brain metastases, vestibular problems, electrolytes or uremia, infection.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Control it",
+      "text": "Add an antiemetic from a different class. Dose around the clock until vomiting stops. Use a rectal, sublingual or parenteral route. Correct fluids and electrolytes. Consider admission.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Options",
+      "text": "Haloperidol 0.5 to 2 mg every 4 to 6 h; olanzapine 2.5 to 10 mg PO daily (not with metoclopramide, prochlorperazine or haloperidol); metoclopramide 10 to 20 mg every 4 to 6 h; prochlorperazine 25 mg PR every 12 h or 10 mg every 6 h; dimenhyDRINATE 100 mg every 12 h alternating with prochlorperazine 10 mg; nabilone 1 to 2 mg bid. If these fail: 5-HT3 antagonist plus dexamethasone.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Next cycle",
+      "text": "Anticipatory: LORazepam 0.5 to 2 mg PO/SL every 12 h starting the night before, plus behavioural therapy. Vomited within 24 h: move to a higher-risk pre-treatment regimen. Vomited after 24 h: treat for the length of emesis plus 1 day, move to a higher-risk post-treatment regimen, then consider olanzapine, metoclopramide, LORazepam, haloperidol, prochlorperazine, dimenhyDRINATE, or an H2 blocker or PPI if dyspepsia.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Follow up",
+      "text": "Reassess in 24 hours.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3": [
+     {
+      "label": "First",
+      "text": "Usually needs admission. Hold chemotherapy until symptoms resolve.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Tests and fluids",
+      "text": "CBC and electrolytes. IV fluids and electrolyte replacement. Enteral or parenteral nutrition for some patients.",
+      "src": {
+       "id": "BCSMG_NAUSEA",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Look for a cause",
+      "text": "Bowel obstruction, gastroparesis, gastritis, medications (such as pain medications or bronchodilators), brain metastases, vestibular problems, electrolytes or uremia, infection.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Control it",
+      "text": "Add an antiemetic from a different class. Dose around the clock until vomiting stops. Use a rectal, sublingual or parenteral route. Correct fluids and electrolytes. Consider admission.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Next cycle",
+      "text": "Anticipatory: LORazepam 0.5 to 2 mg PO/SL every 12 h starting the night before, plus behavioural therapy. Vomited within 24 h: move to a higher-risk pre-treatment regimen. Vomited after 24 h: treat for the length of emesis plus 1 day, move to a higher-risk post-treatment regimen, then consider olanzapine, metoclopramide, LORazepam, haloperidol, prochlorperazine, dimenhyDRINATE, or an H2 blocker or PPI if dyspepsia.",
+      "src": {
+       "id": "SCNAUSEA",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "appetite": {
+   "name": "Loss of appetite",
+   "group": "Mouth, stomach and bowel",
+   "aliases": [
+    "appetite",
+    "anorexia",
+    "weight loss",
+    "not eating"
+   ],
+   "prompt": "Is the patient losing weight?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": 175
+    },
+    "status": "unchecked",
+    "note": "Same as version 5."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Less appetite, eating habits unchanged"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Eating less without significant weight loss or malnutrition; oral supplements needed"
+    },
+    {
+     "key": "3",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Significant weight loss or malnutrition; tube feeding or TPN needed; or life-threatening"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Look for a cause",
+      "text": "Find and reduce what is driving it, such as chronic nausea, constipation or taste change. Review medications.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": "2, 3"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Tests",
+      "text": "CBC, electrolytes, glucose, calcium, total protein, albumin, prealbumin, LDH. Read albumin with a marker of inflammation such as ESR or ferritin.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Self-care",
+      "text": "5 to 6 small meals a day, high-calorie high-protein foods and drinks, largest meal when hungriest, oral supplements such as Ensure or Boost. Keep fluids to 30 minutes before meals.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Caution",
+      "text": "Give appetite stimulants with caution.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Urgency",
+      "text": "Medical attention within 24 hours. Rule out other causes. Consider refeeding risk.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Refer",
+      "text": "Oncology Nutrition (dietitian).",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Medication",
+      "text": "Corticosteroids short term (such as dexamethasone). Progestins such as megestrol or medroxyprogesterone may be considered. Metoclopramide helps nausea and early satiety but does not stimulate appetite.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If depressed",
+      "text": "Treat depression; mirtazapine 7.5 to 30 mg at bedtime.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3": [
+     {
+      "label": "First",
+      "text": "Admission may be needed (grade 4, no intake for 24 hours, dehydration, or a sudden drop in function). Check the protocol for dose changes.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Nutrition",
+      "text": "Urgent dietitian referral. Fluids, enteral or parenteral nutrition if this fits the patient's goals. Watch for refeeding syndrome.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Medication",
+      "text": "Short-term corticosteroids or a progestin. Cannabinoids, melatonin and omega-3 are unlikely to help.",
+      "src": {
+       "id": "BCSMG_ANOREXIA",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "taste": {
+   "name": "Taste changes",
+   "group": "Mouth, stomach and bowel",
+   "aliases": [
+    "taste",
+    "dysgeusia",
+    "metallic",
+    "ageusia",
+    "food tastes"
+   ],
+   "prompt": "Has it changed what the patient eats?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": 211
+    },
+    "status": "unchecked",
+    "note": "CTCAE stops at grade 2. Same as version 5."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Altered taste, no change in diet"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Altered taste with a change in diet, unpleasant taste, or loss of taste"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Counsel",
+      "text": "Cold or room-temperature foods, marinate meats, tart foods before meals, plastic utensils and mint or cinnamon for a metallic taste, sugar-free gum or mints. Retry disliked foods after 2 weeks.",
+      "src": {
+       "id": "BCNUTR_TASTE",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Mouth care",
+      "text": "Oral care before and between meals. Rinses such as 1/4 tsp baking soda or 1/8 tsp salt in 1 cup of water.",
+      "src": {
+       "id": "BCNUTR_TASTE",
+       "page": "2, 3"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Check the mouth",
+      "text": "Mucositis, thrush and poor oral hygiene all blunt taste. Antibiotics and pain medications can also change taste.",
+      "src": {
+       "id": "BCNUTR_TASTE",
+       "page": "1, 2"
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Counsel",
+      "text": "As for grade 1. Smaller frequent meals; a vitamin or mineral supplement if the diet is very limited.",
+      "src": {
+       "id": "BCNUTR_TASTE",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Zinc",
+      "text": "Evidence is mixed. A 2024 systematic review of 12 studies found benefit with zinc 50 to 220 mg a day in some studies but not others, and says more research is needed.",
+      "src": {
+       "id": "ZINC_REVIEW",
+       "page": "1, 8"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If zinc is used",
+      "text": "Intake above the upper limit (25 mg/day EFSA, 40 mg/day FDA) can cause copper deficiency with anemia and neutropenia; the review advises staying below it. Doses may be given as the salt: zinc sulfate is about 23% elemental zinc. Suspected toxicity: check zinc, copper and ceruloplasmin.",
+      "src": {
+       "id": "ZINC_TOX",
+       "page": "sec 4.2, 6, 7.1, 8"
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "mouth": {
+   "name": "Mouth sores (mucositis)",
+   "group": "Mouth, stomach and bowel",
+   "aliases": [
+    "mucositis",
+    "stomatitis",
+    "mouth sores",
+    "ulcers",
+    "sore mouth"
+   ],
+   "prompt": "Can the patient eat? Doses are for the next cycle.",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": 69
+    },
+    "status": "unchecked",
+    "note": "Same as version 5."
+   },
+   "levels": [
+    {
+     "key": "0-2",
+     "label": "Grade 0–2",
+     "grades": [
+      0,
+      1,
+      2
+     ],
+     "definition": "Mild symptoms, or moderate pain or ulcer that does not stop eating; modified diet"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Severe pain that interferes with eating, or life-threatening"
+    }
+   ],
+   "management": {
+    "0-2": [
+     {
+      "label": "Mouth care",
+      "text": "Soft toothbrush, bland rinses after brushing at least 4 times a day: salt water, salt and baking soda, or baking soda. Avoid alcohol mouthwashes, chlorhexidine, hydrogen peroxide and sucralfate.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": "2, 3"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Grade 2",
+      "text": "Medical attention within 24 hours. Rinses every 1 to 2 hours while awake. Culture the mouth if infection is suspected; CBC.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": "4, 5"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Pain",
+      "text": "Systemic analgesia for moderate to severe pain, with a topical anesthetic if needed. Mixed 'magic' mouthwash has limited evidence over bland rinses.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": "3, 5"
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "Limit",
+      "text": "Stop treatment after two pemetrexed dose reductions.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Urgency",
+      "text": "Grade 3: medical attention within 24 hours. Grade 4, fever 38°C or more, uncontrolled pain, or blisters: admit.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": "4, 5"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Pain",
+      "text": "Around-the-clock systemic analgesia. Severe pain: PCA morphine or another strong opioid.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Infection",
+      "text": "Culture suspicious areas, CBC, electrolytes, blood cultures. Topical or IV antibiotics, antifungals or antivirals as needed.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Nutrition",
+      "text": "NPO as needed. IV fluids, enteral or parenteral nutrition until settling.",
+      "src": {
+       "id": "BCSMG_MUCOSITIS",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "skin": {
+   "name": "Rash or itch",
+   "group": "Skin and infusion",
+   "aliases": [
+    "rash",
+    "itch",
+    "pruritus",
+    "dermatitis",
+    "skin",
+    "SJS",
+    "blisters"
+   ],
+   "prompt": "How much skin is involved? Any blisters or mouth sores?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "12, 15"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1-2",
+     "label": "Grade 1–2",
+     "grades": [
+      1,
+      2
+     ],
+     "definition": "30% of skin or less, with or without itch"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Over 30% of skin, moderate to severe symptoms, limits self-care, or life-threatening"
+    }
+   ],
+   "management": {
+    "1-2": [
+     {
+      "label": "Treat",
+      "text": "Sun safety, moisturizers and gentle soaps, a topical corticosteroid such as betamethasone, and diphenhydrAMINE PO.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 12
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If it persists",
+      "text": "More than 1 to 2 weeks, or recurs: consider biopsy, withhold the checkpoint inhibitor, predniSONE 0.5 to 1 mg/kg/day PO. Once improving, taper over at least 4 weeks, then resume.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 12
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "First",
+      "text": "Blisters, skin pain or mucosal involvement: treat as possible SJS or TEN and arrange urgent care.",
+      "src": null,
+      "status": "needs_source"
+     },
+     {
+      "label": "Work up",
+      "text": "Dermatology consult. Consider skin biopsy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 12
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 0.5 to 1 mg/kg/day PO or methylPREDNISolone 0.5 to 1 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 12
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If SJS suspected",
+      "text": "Discontinue the checkpoint inhibitor. predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 2
+      },
+      "status": "interpretation",
+      "choice": "SCIMMUNE's skin chart gives 0.5 to 1 mg/kg for grade 3 to 4 rash. Its general page lists Stevens-Johnson and gives 1 to 2 mg/kg for severe reactions. I used 0.5 to 1 for ordinary severe rash and 1 to 2 for suspected SJS."
+     },
+     {
+      "label": "Recovery",
+      "text": "At grade 1: taper over at least 4 weeks, consider prophylactic antibiotics, and consider resuming once the taper is done.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 12
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "infusion": {
+   "name": "Infusion reaction",
+   "group": "Skin and infusion",
+   "aliases": [
+    "infusion reaction",
+    "allergic",
+    "anaphylaxis",
+    "flushing",
+    "rigors",
+    "reaction"
+   ],
+   "prompt": "How severe was the reaction?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "LUAVPPPMB",
+     "page": 4
+    },
+    "status": "unchecked",
+    "note": "The protocol uses mild, moderate and severe (grade 3 or 4). CTCAE v6.0 p138, same as version 5: grade 1 mild and transient; grade 2 needs interruption but responds promptly; grade 3 prolonged or recurs, or needs admission; grade 4 life-threatening."
+   },
+   "levels": [
+    {
+     "key": "mild",
+     "label": "Mild or moderate",
+     "grades": [
+      1,
+      2
+     ],
+     "definition": "Grade 1 or 2"
+    },
+    {
+     "key": "severe",
+     "label": "Severe",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Grade 3 or 4"
+    }
+   ],
+   "management": {
+    "mild": [
+     {
+      "label": "Treat",
+      "text": "Checkpoint inhibitors may continue with close monitoring, a slower rate and premedication.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "severe": [
+     {
+      "label": "First",
+      "text": "Stop the infusion and give appropriate medical treatment.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 1
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "lung": {
+   "name": "Pneumonitis or breathlessness",
+   "group": "Lungs, energy and nerves",
+   "aliases": [
+    "pneumonitis",
+    "cough",
+    "dyspnea",
+    "short of breath",
+    "breathless",
+    "SOB",
+    "oxygen",
+    "lung"
+   ],
+   "prompt": "How severe are the symptoms?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "4, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "No symptoms, imaging changes only"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Mild to moderate symptoms, worse than baseline"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Severe symptoms needing oxygen, or life-threatening needing urgent intervention"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Monitor",
+      "text": "Every 2 to 3 days. Reassess at least every 3 weeks.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Consider",
+      "text": "Pulmonary and infectious disease consults.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "Worse: treat as grade 2 or grade 3 to 4.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Work up",
+      "text": "Consider high-resolution CT. Pulmonary consult; consider infectious disease consult, bronchoscopy or biopsy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Also",
+      "text": "Monitor daily and reassess every 1 to 3 days. Consider empiric antibiotics.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "Persists or worse after 48 to 72 hours: treat as grade 3 to 4.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Recovery",
+      "text": "At grade 1 or less: taper over at least 4 weeks before resuming.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "First",
+      "text": "Admit to hospital.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Work up",
+      "text": "Pulmonary and infectious disease consults. Consider bronchoscopy or biopsy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV. Once at grade 1 or less, taper over at least 4 to 6 weeks.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "Persists or worse after 2 days: consider adding inFLIXimab, mycophenolate mofetil, IVIG or cyclophosphamide.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "fatigue": {
+   "name": "Fatigue",
+   "group": "Lungs, energy and nerves",
+   "aliases": [
+    "fatigue",
+    "tired",
+    "tiredness",
+    "energy",
+    "weakness",
+    "asthenia"
+   ],
+   "prompt": "Does rest help, and what can the patient still do?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": 84
+    },
+    "status": "unchecked",
+    "note": "CTCAE stops at grade 3. Same as version 5."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Relieved by rest"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Not relieved by rest, limits instrumental ADLs"
+    },
+    {
+     "key": "3",
+     "label": "Grade 3",
+     "grades": [
+      3
+     ],
+     "definition": "Not relieved by rest, limits self-care"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Look for a cause",
+      "text": "Rule out other causes such as anemia. On a checkpoint inhibitor, fatigue may be a sign of an immune side effect.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Self-care",
+      "text": "Individualized exercise, energy conservation (pacing, planning, priorities), sleep hygiene with naps under 1 hour.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Review",
+      "text": "Medications that can add to fatigue: opioids, antidepressants, antihistamines, beta-blockers, anticonvulsants, benzodiazepines, antiemetics.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": "3, 5"
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Urgency",
+      "text": "Medical attention within 24 hours.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Look for a cause",
+      "text": "CBC, iron studies, ferritin, folate, B12, electrolytes, AST, ALT, bilirubin, urinalysis. On a checkpoint inhibitor, check thyroid and other endocrine function.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Medication",
+      "text": "Reduce or stop medications that add to fatigue. Iron if deficient. Psychostimulants or corticosteroids have limited benefit in advanced cancer. Sleep medication if needed.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Immunotherapy",
+      "text": "On a checkpoint inhibitor, use SCIMMUNE.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3": [
+     {
+      "label": "Urgency",
+      "text": "Medical attention within 24 hours.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Look for a cause",
+      "text": "CBC, iron studies, ferritin, folate, B12, electrolytes, AST, ALT, bilirubin, urinalysis. On a checkpoint inhibitor, check thyroid and other endocrine function.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Medication",
+      "text": "Reduce or stop medications that add to fatigue. Iron if deficient. Psychostimulants or corticosteroids have limited benefit in advanced cancer. Sleep medication if needed.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Immunotherapy",
+      "text": "On a checkpoint inhibitor, use SCIMMUNE.",
+      "src": {
+       "id": "BCSMG_FATIGUE",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "nerve": {
+   "name": "Numbness, tingling or neuropathy",
+   "group": "Lungs, energy and nerves",
+   "aliases": [
+    "neuropathy",
+    "numbness",
+    "tingling",
+    "paresthesia",
+    "nerve",
+    "CIPN",
+    "weakness",
+    "Guillain-Barre",
+    "myasthenia"
+   ],
+   "prompt": "Does it limit function? Any weakness?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "13, 15"
+    },
+    "status": "unchecked",
+    "note": "These are SCIMMUNE's definitions, written for immune neuropathy. CTCAE v6.0 p223 (peripheral sensory neuropathy): grade 1 is 'mild symptoms', where version 5 said 'asymptomatic'."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Mild motor or sensory neuropathy, no interference with ADL"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Moderate symptoms, limits instrumental ADL"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Limits self-care, or severe, such as Guillain-Barré, myasthenia gravis, encephalitis, aseptic meningitis or transverse myelitis"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Look for a cause",
+      "text": "Rule out other causes, including spinal cord compression. Tests: B12, thyroid, fasting glucose or HbA1c, folate.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Safety",
+      "text": "Avoid very hot or cold, bath water under 43°C, gloves for dishes and gardening, check hands and feet daily, clear walkways, good shoes.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Counsel",
+      "text": "Platinum neuropathy can keep getting worse for several months after treatment ends.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Prevention",
+      "text": "No drug is recommended to prevent neuropathy. Acetyl-L-carnitine should be discouraged.",
+      "src": {
+       "id": "ASCO_CIPN",
+       "page": "abstract"
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "If immune",
+      "text": "predniSONE 0.5 to 1 mg/kg/day PO. Consider neurology consult. At grade 1 or less, taper over at least 4 weeks.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 13
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Dose",
+      "text": "Assess delay, reduction, substitution or stopping if it is intolerable or impairs function.",
+      "src": {
+       "id": "ASCO_CIPN",
+       "page": "abstract"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If painful",
+      "text": "Duloxetine is the only drug with good evidence, though the benefit is limited.",
+      "src": {
+       "id": "ASCO_CIPN",
+       "page": "abstract"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "BC nursing guideline",
+      "text": "Lists gabapentin or nortriptyline as equal first line and duloxetine as third line for grade 2 to 3.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 4
+      },
+      "status": "interpretation",
+      "choice": "The two sources disagree on the first drug for painful neuropathy. I put ASCO first because it grades the evidence; the BC document is a nursing consensus guideline. Only the ASCO abstract has been read so far."
+     },
+     {
+      "label": "Urgency",
+      "text": "Medical attention within 24 hours.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "First",
+      "text": "Grade 4, or signs of spinal cord compression (back pain, weakness, autonomic problems): emergency assessment.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If immune",
+      "text": "Consider predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV. Consider neurology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 13
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Dose",
+      "text": "Assess substitution or stopping.",
+      "src": {
+       "id": "ASCO_CIPN",
+       "page": "abstract"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If painful",
+      "text": "Duloxetine is the only drug with good evidence, though the benefit is limited.",
+      "src": {
+       "id": "ASCO_CIPN",
+       "page": "abstract"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Refer",
+      "text": "Neurology for nerve conduction studies; physiotherapy and occupational therapy.",
+      "src": {
+       "id": "BCSMG_NEUROPATHY",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "ear": {
+   "name": "Hearing loss or tinnitus",
+   "group": "Lungs, energy and nerves",
+   "aliases": [
+    "hearing",
+    "tinnitus",
+    "ototoxicity",
+    "deaf",
+    "ear",
+    "ringing"
+   ],
+   "prompt": "What has the patient noticed?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": "25, 26"
+    },
+    "status": "unchecked",
+    "note": "Hearing impaired p25 and tinnitus p26. Version 5 splits the hearing grades by whether the patient is on an audiogram monitoring programme; the content is similar."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Noticed a change without documented loss, or a 15 to 25 dB shift at 2 adjacent frequencies; mild tinnitus"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Loss that limits instrumental ADL, no hearing aid needed, or over 25 dB at 2 adjacent frequencies; moderate tinnitus"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Hearing aid needed, limits self-care, or over 25 dB at 3 adjacent frequencies; severe tinnitus. Grade 4: profound bilateral loss over 80 dB at 2 kHz and above"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Test",
+      "text": "Audiogram before starting and before each later dose. Consider vestibular testing.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Review",
+      "text": "Loss is cumulative, mainly 4000 to 8000 Hz, and may not reverse. Aminoglycosides, loop diuretics, cranial radiation and kidney impairment add to it.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monograph",
+      "text": "The Health Canada monograph says not to give the next cisplatin dose until an audiogram shows hearing within normal limits.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 6
+      },
+      "status": "interpretation",
+      "choice": "The BC protocol gives no hearing rule, so the app leaves the dose to you. The monograph's line is shown for information; BC Cancer rules come first for dosing."
+     }
+    ],
+    "2": [
+     {
+      "label": "Test",
+      "text": "Audiogram before each later dose.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Review",
+      "text": "Loss is cumulative, mainly 4000 to 8000 Hz, and may not reverse. Aminoglycosides, loop diuretics, cranial radiation and kidney impairment add to it.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monograph",
+      "text": "The Health Canada monograph says not to give the next cisplatin dose until an audiogram shows hearing within normal limits.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 6
+      },
+      "status": "interpretation",
+      "choice": "The BC protocol gives no hearing rule, so the app leaves the dose to you. The monograph's line is shown for information; BC Cancer rules come first for dosing."
+     },
+     {
+      "label": "Switching",
+      "text": "No source read so far says when to switch from CISplatin to CARBOplatin for hearing loss.",
+      "src": null,
+      "status": "no_rule"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "Contraindication",
+      "text": "The monograph lists hearing impairment as a contraindication unless the benefits outweigh the risks.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Review",
+      "text": "Loss is cumulative, mainly 4000 to 8000 Hz, and may not reverse. Aminoglycosides, loop diuretics, cranial radiation and kidney impairment add to it.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monograph",
+      "text": "The Health Canada monograph says not to give the next cisplatin dose until an audiogram shows hearing within normal limits.",
+      "src": {
+       "id": "HC_CISPLATIN",
+       "page": 6
+      },
+      "status": "interpretation",
+      "choice": "The BC protocol gives no hearing rule, so the app leaves the dose to you. The monograph's line is shown for information; BC Cancer rules come first for dosing."
+     },
+     {
+      "label": "Stopping",
+      "text": "No source read so far says when to stop CISplatin or refer to audiology for hearing loss.",
+      "src": null,
+      "status": "no_rule"
+     }
+    ]
+   }
+  },
+  "hypothyroid": {
+   "name": "Underactive thyroid",
+   "group": "Hormones",
+   "aliases": [
+    "hypothyroidism",
+    "thyroid",
+    "TSH high",
+    "levothyroxine",
+    "myxedema"
+   ],
+   "prompt": "TSH raised. How severe are the symptoms?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "8, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "TSH raised with no or mild symptoms"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Symptomatic, moderate symptoms"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Severe or life-threatening symptoms, limits self-care"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Monitor",
+      "text": "If TSH is over 2 × ULN, or out of range on 2 measurements in a row, add free T4 at later cycles.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 8
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Refer",
+      "text": "Endocrinology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 8
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Treat",
+      "text": "Start or adjust levothyroxine: usually 1 to 1.8 mcg/kg/day PO. Elderly or cardiac disease: start 12.5 to 25 mcg/day and titrate slowly.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 8
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "Refer",
+      "text": "Endocrinology consult, urgent if myxedema coma.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 8
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Treat",
+      "text": "Thyroid hormone replacement as for grade 2.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 8
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Myxedema coma",
+      "text": "ICU admission. Hydrocortisone 100 mg IV every 8 hours until adrenal insufficiency is ruled out.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 8
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "hyperthyroid": {
+   "name": "Overactive thyroid",
+   "group": "Hormones",
+   "aliases": [
+    "hyperthyroidism",
+    "thyroiditis",
+    "thyroid",
+    "TSH low",
+    "palpitations",
+    "thyroid storm"
+   ],
+   "prompt": "TSH suppressed. How severe are the symptoms?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "9, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "TSH suppressed with no or mild symptoms"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Moderate symptoms"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Severe or life-threatening symptoms, limits self-care"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Monitor",
+      "text": "If TSH is under 0.5 × LLN, or out of range on 2 measurements in a row, add free T4 at later cycles.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 9
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Refer",
+      "text": "Endocrinology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Treat",
+      "text": "Beta-blocker for symptoms. Methimazole for Graves' disease if needed.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 9
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "Refer",
+      "text": "Endocrinology consult, urgent if thyroid storm. Thyroid storm: ICU admission.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Treat",
+      "text": "Beta-blocker for symptoms. Methimazole for Graves' disease if needed.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 9
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "Consider predniSONE 20 to 40 mg PO daily for 1 to 2 weeks for presumed thyroiditis. If improved, taper over at least 4 weeks before resuming.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 9
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "hypophysitis": {
+   "name": "Pituitary inflammation (hypophysitis)",
+   "group": "Hormones",
+   "aliases": [
+    "hypophysitis",
+    "pituitary",
+    "headache",
+    "hypopituitarism",
+    "ACTH"
+   ],
+   "prompt": "Headache, visual change, fatigue? How severe?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "10, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "No or mild symptoms"
+    },
+    {
+     "key": "2-4",
+     "label": "Grade 2–4",
+     "grades": [
+      2,
+      3,
+      4
+     ],
+     "definition": "Moderate, severe or life-threatening symptoms"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Treat",
+      "text": "Hormone replacement if symptomatic.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 10
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2-4": [
+     {
+      "label": "Work up",
+      "text": "ACTH, morning cortisol, glucose, TSH, free T4, LH, FSH, testosterone or estradiol, prolactin, electrolytes, plasma and urine osmolality. Consider a pituitary scan.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 10
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Urgency",
+      "text": "Urgent intervention for grade 3 or 4. Endocrinology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 10
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "Consider predniSONE 0.5 to 1 mg/kg/day PO or methylPREDNISolone 0.5 to 1 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 10
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Follow up",
+      "text": "Repeat labs in 1 to 3 weeks. MRI in 1 month if symptoms persist with normal labs or scan. Hormone replacement if symptomatic with abnormal labs or scan.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 10
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Recovery",
+      "text": "If improved: taper over at least 4 weeks before resuming. Consider prophylactic antibiotics.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 10
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "adrenal": {
+   "name": "Adrenal insufficiency",
+   "group": "Hormones",
+   "aliases": [
+    "adrenal",
+    "cortisol",
+    "adrenal crisis",
+    "hypotension",
+    "Addison"
+   ],
+   "prompt": "Any signs of adrenal crisis?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "11, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "No or mild symptoms"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Moderate symptoms"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Suspected adrenal crisis: severe dehydration, hypotension or shock out of proportion to the illness"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Treat",
+      "text": "Hydrocortisone 15 to 20 mg daily in 2 to 3 doses, or prednisone 5 to 10 mg daily. Consider mineralocorticoid if primary adrenal insufficiency.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Refer",
+      "text": "Consider endocrinology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Work up",
+      "text": "ACTH, cortisol, glucose, electrolytes. Take ACTH and morning cortisol before steroids if feasible. Pituitary scan if ACTH is low.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Treat",
+      "text": "Hydrocortisone 15 to 30 mg daily in two doses, or predniSONE 10 mg PO daily to start. May need ongoing steroids with mineralocorticoid.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Refer",
+      "text": "Endocrinology consult.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "First",
+      "text": "Rule out sepsis. IV fluids.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Stress dose",
+      "text": "Hydrocortisone 25 to 50 mg PO or IV, or prednisone 40 to 60 mg PO. Severe adrenal crisis: hydrocortisone 50 to 100 mg IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Refer",
+      "text": "Endocrinology consult. Consider a pituitary scan.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Then",
+      "text": "Once adrenal crisis is ruled out, treat as grade 2.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 11
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "cbc": {
+   "name": "Low counts on day 1",
+   "group": "Blood tests",
+   "aliases": [
+    "neutropenia",
+    "ANC",
+    "neutrophils",
+    "platelets",
+    "thrombocytopenia",
+    "counts",
+    "CBC",
+    "febrile neutropenia"
+   ],
+   "prompt": "Dose by the protocol's cutoffs, not by CTCAE grade.",
+   "kind": "lab",
+   "management": {
+    "*": [
+     {
+      "label": "Grading trap",
+      "text": "CTCAE v6.0 calls an ANC of 0.5 to 1.0 grade 2 and 0.1 to 0.5 grade 3. Version 5 called 0.5 to 1.0 grade 3. Dose by the protocol's cutoffs.",
+      "src": {
+       "id": "CTCAE6",
+       "page": 170
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "renal": {
+   "name": "Kidney function (CrCl)",
+   "group": "Blood tests",
+   "aliases": [
+    "creatinine",
+    "CrCl",
+    "kidney",
+    "renal",
+    "GFR",
+    "eGFR",
+    "nephrotoxicity"
+   ],
+   "prompt": "Dose by calculated creatinine clearance.",
+   "kind": "lab",
+   "management": {}
+  },
+  "liver": {
+   "name": "Raised liver tests (hepatitis)",
+   "group": "Blood tests",
+   "aliases": [
+    "liver",
+    "hepatitis",
+    "ALT",
+    "AST",
+    "bilirubin",
+    "LFT",
+    "transaminases",
+    "jaundice"
+   ],
+   "prompt": "Use the worst of ALT, AST and bilirubin.",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "6, 14"
+    },
+    "status": "unchecked",
+    "note": "SCIMMUNE starts at grade 2."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Below the grade 2 cutoffs. SCIMMUNE has no grade 1 entry."
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "ALT or AST 3 to 5 × ULN, or bilirubin 1.5 to 3 × ULN"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "ALT or AST over 5 × ULN, or bilirubin over 3 × ULN. Liver metastases with grade 2 at the start: ALT or AST up 50% or more from baseline for 1 week or more."
+    }
+   ],
+   "management": {
+    "2": [
+     {
+      "label": "Work up",
+      "text": "Rule out infection, malignancy and obstruction.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monitor",
+      "text": "Liver tests every 3 days until resolved.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "If it lasts beyond 3 to 5 days or worsens: predniSONE 0.5 to 1 mg/kg/day PO or methylPREDNISolone 0.5 to 1 mg/kg/day IV. Consider prophylactic antibiotics. Taper over at least 4 weeks before resuming.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Resume",
+      "text": "When ALT and AST are 3 × ULN or less and bilirubin 1.5 × ULN or less, or back to baseline.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "Liver metastases",
+      "text": "If ALT or AST was grade 2 at the start, a rise of 50% or more from baseline lasting 1 week or more counts as grade 3 to 4.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Work up",
+      "text": "Gastroenterology (hepatology) consult. Rule out infection, malignancy and obstruction.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monitor",
+      "text": "Liver tests every 1 to 5 days until resolved.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV. Once at grade 2 or less, taper over at least 4 weeks.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "Grade 3 to 4 for more than 3 days, worse or recurrent: consider mycophenolate. Avoid inFLIXimab, which can harm the liver.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "nephritis": {
+   "name": "Immune nephritis (creatinine rising)",
+   "group": "Blood tests",
+   "aliases": [
+    "nephritis",
+    "creatinine",
+    "kidney",
+    "renal",
+    "hematuria"
+   ],
+   "prompt": "Creatinine compared with the upper limit of normal.",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": "7, 14"
+    },
+    "status": "unchecked"
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Creatinine over 1 to 1.5 × ULN"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Creatinine over 1.5 to 3 × ULN"
+    },
+    {
+     "key": "3-4",
+     "label": "Grade 3–4",
+     "grades": [
+      3,
+      4
+     ],
+     "definition": "Creatinine over 3 × ULN. Grade 4: over 6 × ULN, life-threatening, or dialysis needed"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Monitor",
+      "text": "Creatinine weekly. Back to routine checks once at baseline.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Work up",
+      "text": "Urine routine and microscopy. Nephrology consult. Consider renal biopsy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 mg/kg/day PO or methylPREDNISolone 1 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monitor",
+      "text": "Creatinine every 2 to 3 days.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "Persists beyond 7 days or worse: treat as grade 3 to 4.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Recovery",
+      "text": "At grade 1 with steroid under 10 mg/day: taper over at least 4 weeks before resuming.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3-4": [
+     {
+      "label": "Work up",
+      "text": "Nephrology consult. Consider renal biopsy.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Monitor",
+      "text": "Creatinine daily.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Escalate",
+      "text": "No better in 7 days: consider adding mycophenolate.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Recovery",
+      "text": "At grade 1: taper over at least 4 weeks.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "other-immune": {
+   "name": "Other immune reactions",
+   "group": "Other",
+   "aliases": [
+    "myocarditis",
+    "pericarditis",
+    "arthritis",
+    "joint pain",
+    "uveitis",
+    "iritis",
+    "episcleritis",
+    "eye",
+    "pancreatitis",
+    "myositis",
+    "vasculitis",
+    "hemolytic anemia",
+    "ITP",
+    "polymyalgia",
+    "meningitis"
+   ],
+   "prompt": "Heart, joints, eyes, pancreas, blood and others without their own chart in SCIMMUNE.",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "SCIMMUNE",
+     "page": 2
+    },
+    "status": "unchecked",
+    "note": "SCIMMUNE gives one instruction for severe or clinically significant reactions. No grades."
+   },
+   "levels": [
+    {
+     "key": "severe",
+     "label": "Severe or significant",
+     "grades": [],
+     "definition": "Severe or clinically significant"
+    }
+   ],
+   "management": {
+    "severe": [
+     {
+      "label": "Steroid",
+      "text": "predniSONE 1 to 2 mg/kg/day PO or methylPREDNISolone 1 to 2 mg/kg/day IV.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Eyes",
+      "text": "Corticosteroid eye drops for uveitis, iritis or episcleritis.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Refer",
+      "text": "Consider a specialist.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "anc": {
+   "name": "Neutrophils (ANC) on day 1",
+   "group": "Blood tests",
+   "aliases": [
+    "neutropenia",
+    "ANC",
+    "neutrophils",
+    "counts",
+    "CBC"
+   ],
+   "prompt": "Dose by the protocol's ANC table, not by CTCAE grade.",
+   "kind": "lab",
+   "management": {
+    "*": [
+     {
+      "label": "Grading trap",
+      "text": "The protocol's own grade numbers are not CTCAE grades. Dose by the protocol's cutoffs.",
+      "src": {
+       "id": "CTCAE6",
+       "page": 170
+      },
+      "status": "interpretation",
+      "choice": "GIAJFFOX and GIFOLFOX label their ANC bands grade 1 to 4 (1.2 or more, 1.0 to 1.2, 0.5 to 1.0, under 0.5). These do not match CTCAE v6.0 or v5.0, so I show the protocol's bands and flag the mismatch."
+     }
+    ]
+   }
+  },
+  "plt": {
+   "name": "Platelets on day 1",
+   "group": "Blood tests",
+   "aliases": [
+    "platelets",
+    "thrombocytopenia",
+    "counts",
+    "CBC"
+   ],
+   "prompt": "Dose by the protocol's platelet table, not by CTCAE grade.",
+   "kind": "lab",
+   "management": {}
+  },
+  "handfoot": {
+   "name": "Hand-foot syndrome",
+   "group": "Skin and infusion",
+   "aliases": [
+    "hand-foot",
+    "hand foot",
+    "palmar-plantar",
+    "PPE",
+    "HFS",
+    "erythrodysesthesia",
+    "palms",
+    "soles",
+    "capecitabine"
+   ],
+   "prompt": "Is it painful? Does it limit daily activities?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": 297
+    },
+    "status": "unchecked",
+    "note": "Palmar-plantar erythrodysesthesia. The BC nursing guideline uses the same wording from version 5. GIAJCAP gives its own grade descriptions (p2)."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Minimal skin changes (redness, swelling, thickening) without pain"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Skin changes (peeling, blisters, bleeding, fissures) with pain; limits instrumental ADL"
+    },
+    {
+     "key": "3",
+     "label": "Grade 3",
+     "grades": [
+      3
+     ],
+     "definition": "Severe skin changes with pain; limits self-care"
+    }
+   ],
+   "management": {
+    "1": [
+     {
+      "label": "Skin care",
+      "text": "Lukewarm water, pat dry. Avoid tight shoes, socks and clothing, heat (hot baths, saunas), friction and hard gripping. Gel shoe inserts. Non-urea cream before symptoms; lanolin lotion once grade 1 appears.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": "2, 3"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Medication",
+      "text": "Urea 20 to 40% or salicylic acid 6% cream for thickened skin. With capecitabine, consider a topical steroid cream twice daily.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Teach",
+      "text": "Check hands and feet daily. Seek help for fever 38°C or more, discharge from open areas, pain not controlled, or trouble with daily activities.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ],
+    "2": [
+     {
+      "label": "Urgency",
+      "text": "Medical attention within 24 hours. Discuss delay, dose reduction or stopping with the protocol.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Care",
+      "text": "If skin intact: lukewarm Epsom salt soaks, cool packs 15 minutes on and off. Broken skin: consider hydrocolloid dressings.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Medication",
+      "text": "Topical or oral analgesia. Antibiotics if infected; CBC and cultures if infection is suspected.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3": [
+     {
+      "label": "First",
+      "text": "Usually needs admission. Also immediate for fever 38°C or more, uncontrolled pain, blisters or peeling.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Infection",
+      "text": "Blood cultures and cultures of any suspicious area. Topical, oral or IV anti-infectives as needed.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Pain",
+      "text": "Increase analgesic dose and frequency as needed.",
+      "src": {
+       "id": "BCSMG_PPE",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  },
+  "aches": {
+   "name": "Joint or muscle pain",
+   "group": "Other",
+   "aliases": [
+    "arthralgia",
+    "myalgia",
+    "joint pain",
+    "muscle pain",
+    "aches",
+    "paclitaxel"
+   ],
+   "prompt": "How much does it limit the patient?",
+   "kind": "graded",
+   "grading": {
+    "src": {
+     "id": "CTCAE6",
+     "page": "183, 194"
+    },
+    "status": "unchecked",
+    "note": "Arthralgia p183 and myalgia p194 use the same wording. CTCAE stops at grade 3."
+   },
+   "levels": [
+    {
+     "key": "1",
+     "label": "Grade 1",
+     "grades": [
+      1
+     ],
+     "definition": "Mild pain"
+    },
+    {
+     "key": "2",
+     "label": "Grade 2",
+     "grades": [
+      2
+     ],
+     "definition": "Moderate pain; limits instrumental ADL"
+    },
+    {
+     "key": "3",
+     "label": "Grade 3",
+     "grades": [
+      3
+     ],
+     "definition": "Severe pain; limits self-care"
+    }
+   ],
+   "management": {}
+  },
+  "cardiac": {
+   "name": "Chest pain or heart symptoms",
+   "group": "Other",
+   "aliases": [
+    "chest pain",
+    "angina",
+    "ischemia",
+    "ischaemia",
+    "arrhythmia",
+    "palpitations",
+    "cardiac",
+    "heart",
+    "QT",
+    "cardiotoxicity"
+   ],
+   "prompt": "Chest pain, signs of ischemia, an arrhythmia or QT prolongation?",
+   "kind": "graded",
+   "levels": [
+    {
+     "key": "any",
+     "label": "Any cardiac symptoms",
+     "grades": [],
+     "definition": "Chest pain, angina, signs of ischemia or arrhythmia, or QT prolongation. The protocols give one rule, not grades."
+    }
+   ],
+   "management": {}
+  }
+ }
+}

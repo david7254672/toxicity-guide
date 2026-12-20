@@ -1,0 +1,166 @@
+{
+ "LUAVPPPMB": {
+  "title": "BC Cancer LUAVPPPMB protocol",
+  "revised": "2026-11-01",
+  "readFromPdf": "2026-12-19",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Lung/LUAVPPPMB_Protocol.pdf",
+  "checked": false
+ },
+ "SCIMMUNE": {
+  "title": "BC Cancer SCIMMUNE protocol (immune reactions)",
+  "revised": "2025-02-01",
+  "readFromPdf": "2026-12-19",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Supportive%20Care/SCIMMUNE_Protocol.pdf",
+  "checked": false
+ },
+ "CTCAE6": {
+  "title": "CTCAE v6.0, July 2025",
+  "revised": "2025-07",
+  "readFromPdf": "2026-12-20",
+  "url": "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf",
+  "checked": false
+ },
+ "ZINC_REVIEW": {
+  "title": "Mazzoleni et al. 2024, drugs and supplements for dysgeusia in chemotherapy: systematic review (Clin Nutr ESPEN)",
+  "revised": "2024",
+  "readFromPdf": "2026-12-20",
+  "url": "https://air.unimi.it/retrieve/d4ca9713-9cfd-4e5b-ad22-b1ddc68fc8d5/PIIS2405457724001451.pdf",
+  "checked": false
+ },
+ "ASCO_CIPN": {
+  "title": "ASCO neuropathy guideline update, 2020 (J Clin Oncol)",
+  "revised": "2020",
+  "readFromPdf": null,
+  "url": "https://doi.org/10.1200/JCO.20.01399",
+  "checked": false,
+  "note": "Only the abstract has been read (PubMed). Full text not read."
+ },
+ "CDM_CISPLATIN": {
+  "title": "BC Cancer Drug Manual: cisplatin",
+  "revised": null,
+  "readFromPdf": null,
+  "url": "https://www.bccancer.bc.ca/drug-database-site/Drug%20Index/Cisplatin_monograph.pdf",
+  "checked": false
+ },
+ "CDM_PEMBROLIZUMAB": {
+  "title": "BC Cancer Drug Manual: pembrolizumab",
+  "revised": null,
+  "readFromPdf": null,
+  "url": "https://www.bccancer.bc.ca/drug-database-site/Drug%20Index/Pembrolizumab_monograph.pdf",
+  "checked": false
+ },
+ "HC_CISPLATIN": {
+  "title": "Cisplatin product monograph, Health Canada",
+  "revised": "2024-05-02",
+  "readFromPdf": "2026-12-20",
+  "url": "https://pdf.hres.ca/dpd_pm/00075483.PDF",
+  "checked": false
+ },
+ "CCO_PEMETREXED": {
+  "title": "Cancer Care Ontario: pemetrexed regimen",
+  "revised": null,
+  "readFromPdf": null,
+  "url": "https://www.cancercareontario.ca/system/files_force/PEME_LU_NSC_AP.pdf?download=1",
+  "checked": false
+ },
+ "SCNAUSEA": {
+  "title": "BC Cancer SCNAUSEA protocol (antiemetics)",
+  "revised": "2026-12-01",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Supportive%20Care/SCNAUSEA_Protocol.pdf",
+  "checked": false
+ },
+ "CTCAE5": {
+  "title": "CTCAE v5.0, Nov 2017 (spreadsheet)",
+  "revised": "2017-11-27",
+  "readFromPdf": "2026-12-20",
+  "url": "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v5.0.xlsx",
+  "checked": false
+ },
+ "ZINC_TOX": {
+  "title": "Schoofs et al. 2024, zinc toxicity review (Molecules)",
+  "revised": "2024-07",
+  "readFromPdf": "2026-12-20",
+  "note": "Read as full text from PubMed Central; cited by section.",
+  "url": "https://doi.org/10.3390/molecules29133130",
+  "checked": false
+ },
+ "BCSMG_FATIGUE": {
+  "title": "BC Cancer nursing symptom guideline: fatigue",
+  "revised": "2025-02",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/nursing-site/Documents/Fatigue%20NCI%20v.%205%20Update%20with%20Bispecifics.pdf",
+  "checked": false
+ },
+ "BCSMG_ANOREXIA": {
+  "title": "BC Cancer nursing symptom guideline: anorexia",
+  "revised": "2025-02",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/nursing-site/Documents/Anorexia%20NCI%20v.5%20Update.pdf",
+  "checked": false
+ },
+ "BCSMG_MUCOSITIS": {
+  "title": "BC Cancer nursing symptom guideline: oral mucositis",
+  "revised": "2025-02",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/nursing-site/Documents/Oral%20Mucositis%20NCI%20v.5%20Update.pdf",
+  "checked": false
+ },
+ "BCSMG_NEUROPATHY": {
+  "title": "BC Cancer nursing symptom guideline: peripheral neuropathy",
+  "revised": "2025-02",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/nursing-site/Documents/Peripheral%20Neuropathy%20NCI%20v.%205%20Update.pdf",
+  "checked": false
+ },
+ "BCSMG_NAUSEA": {
+  "title": "BC Cancer nursing symptom guideline: nausea and vomiting",
+  "revised": "2018-08",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/nursing-site/Documents/Nausea_and_Vomiting_Final_and_Algorthim.pdf",
+  "checked": false
+ },
+ "BCNUTR_TASTE": {
+  "title": "BC Cancer Oncology Nutrition: taste changes",
+  "revised": "2005-08",
+  "readFromPdf": "2026-12-20",
+  "note": "Dated August 2005.",
+  "url": "https://www.bccancer.bc.ca/nutrition-site/Documents/Symptom%20management%20guidelines/TasteChanges.pdf",
+  "checked": false
+ },
+ "BRAJACT": {
+  "title": "BC Cancer BRAJACT protocol",
+  "revised": "2026-06-01",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Breast/BRAJACT_Protocol.pdf",
+  "checked": false
+ },
+ "GIAJFFOX": {
+  "title": "BC Cancer GIAJFFOX protocol",
+  "revised": "2026-05-01",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Gastrointestinal/GIAJFFOX_Protocol.pdf",
+  "checked": false
+ },
+ "GIFOLFOX": {
+  "title": "BC Cancer GIFOLFOX protocol",
+  "revised": "2026-05-01",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Gastrointestinal/GIFOLFOX_Protocol.pdf",
+  "checked": false
+ },
+ "GIAJCAP": {
+  "title": "BC Cancer GIAJCAP protocol",
+  "revised": "2025-11-01",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Gastrointestinal/GIAJCAP_Protocol.pdf",
+  "checked": false
+ },
+ "BCSMG_PPE": {
+  "title": "BC Cancer nursing symptom guideline: palmar-plantar erythrodysesthesia (hand-foot)",
+  "revised": "2025-02",
+  "readFromPdf": "2026-12-20",
+  "url": "https://www.bccancer.bc.ca/nursing-site/Documents/Palmar%20Plantar%20Erythrodysesthesia%20NCI%20v.5%20Update.pdf",
+  "checked": false
+ }
+}

@@ -1,0 +1,11 @@
+Read CLAUDE.md and HANDOFF.md in this folder, then open prototype/prototype.html to see the design.
+
+I want to build this as its own app, separate from my Hem-Onc Calculator, with both using the same protocol base and able to link to each other.
+
+Don't write any app code yet. First:
+1. Look at my Hem-Onc Calculator project, read-only. It should be in "Claude Code/Hem-Onc Calculator App" on my Desktop. Ask me if you can't find it.
+2. Tell me how protocols.js is structured, and whether the sharing design in HANDOFF.md fits it.
+3. Propose the data format and a build plan for one protocol, LUAVPPPMB.
+4. Ask me the open questions at the end of HANDOFF.md.
+
+Then wait for my go-ahead.

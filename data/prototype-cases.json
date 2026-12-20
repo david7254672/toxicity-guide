@@ -1,0 +1,345 @@
+[
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "gi",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "Pembrolizumab": "Continue",
+   "Pemetrexed and platinum": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "gi",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "Pembrolizumab": "Hold",
+   "Pemetrexed and platinum": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "gi",
+  "grade": "Grade 3",
+  "prototypeOutput": {
+   "Pembrolizumab": "Hold",
+   "Pemetrexed and platinum": "Delay"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "gi",
+  "grade": "Grade 4",
+  "prototypeOutput": {
+   "Pembrolizumab": "Stop",
+   "Pemetrexed and platinum": "Delay"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "lung",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "Pembrolizumab": "Consider hold",
+   "Pemetrexed and platinum": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "lung",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "Pembrolizumab": "Hold",
+   "Pemetrexed and platinum": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "lung",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Pembrolizumab": "Stop",
+   "Pemetrexed and platinum": "Delay"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "liver",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "Pembrolizumab": "Hold",
+   "Pemetrexed and platinum": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "liver",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Pembrolizumab": "Stop",
+   "Pemetrexed and platinum": "Delay"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "cbc",
+  "grade": "Meets",
+  "prototypeOutput": {
+   "Pemetrexed": "100%",
+   "Platinum": "100%"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "cbc",
+  "grade": "Below",
+  "prototypeOutput": {
+   "Pemetrexed": "Delay",
+   "Platinum": "Delay"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "renal",
+  "grade": "≥ 60",
+  "prototypeOutput": {
+   "Cisplatin": "100%",
+   "Pemetrexed": "100%"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "renal",
+  "grade": "45 to < 60",
+  "prototypeOutput": {
+   "Cisplatin": "80%",
+   "Pemetrexed": "100%"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "renal",
+  "grade": "< 45",
+  "prototypeOutput": {
+   "Cisplatin": "Hold",
+   "Carboplatin": "Hold",
+   "Pemetrexed": "Hold"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "mouth",
+  "grade": "Grade 0–2",
+  "prototypeOutput": {
+   "Pemetrexed": "100%",
+   "Cisplatin": "100%"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "mouth",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Pemetrexed": "50%",
+   "Cisplatin": "100%"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "taste",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "taste",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "fatigue",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "fatigue",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "fatigue",
+  "grade": "Grade 3",
+  "prototypeOutput": {
+   "Pemetrexed and platinum": "Delay",
+   "Pembrolizumab": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "nausea",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "nausea",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "nausea",
+  "grade": "Grade 3",
+  "prototypeOutput": {
+   "Pemetrexed and platinum": "Delay",
+   "Pembrolizumab": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "appetite",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "appetite",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "appetite",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Pemetrexed and platinum": "Delay",
+   "Pembrolizumab": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "nerve",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "All drugs": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "nerve",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "Cisplatin": "Consider change",
+   "Others": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "nerve",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Cisplatin": "Delay",
+   "Pemetrexed": "Delay",
+   "Pembrolizumab": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "ear",
+  "grade": "Grade 1",
+  "prototypeOutput": {
+   "Cisplatin": "Caution",
+   "Others": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "ear",
+  "grade": "Grade 2",
+  "prototypeOutput": {
+   "Cisplatin": "Consider change",
+   "Others": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "ear",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Cisplatin": "Delay",
+   "Pemetrexed": "Delay"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "skin",
+  "grade": "Grade 1–2",
+  "prototypeOutput": {
+   "Pembrolizumab": "Continue",
+   "Pemetrexed and platinum": "Your call"
+  },
+  "checkedByDavid": false
+ },
+ {
+  "protocol": "LUAVPPPMB",
+  "toxicity": "skin",
+  "grade": "Grade 3–4",
+  "prototypeOutput": {
+   "Pembrolizumab": "Hold or stop",
+   "Pemetrexed and platinum": "Delay"
+  },
+  "checkedByDavid": false
+ }
+]

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toxicity app prototype</title>
+<style>
+body{margin:0;background:#eef3f6}
+a{color:#0b4f71}a:hover{color:#08364d}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #e08a1e;outline-offset:2px}
+</style></head><body>
+<div id="app"></div>
+<template id="tpl"><div style="min-height: 100vh; background: #eef3f6; color: #14232e; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 16px; line-height: 1.4">
+<div style="background: #14232e; color: #ffffff; font-size: 14px; padding: 8px 20px; text-align: center">Prototype. Not for patient care.</div>
+<div style="max-width: 560px; margin: 0 auto; padding: 20px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<sc-if value="{{ onPick }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 8px 0 0; font-size: 30px; line-height: 1.15">Which protocol is the patient on?</h1>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="q" style="font-size: 15px; color: #3d5160">Search by code, drug or site</label>
+<input id="q" type="text" value="{{ q }}" onInput="{{ search }}" autocomplete="off" style="height: 52px; box-sizing: border-box; width: 100%; border: 2px solid #5d7483; border-radius: 10px; padding: 0 14px; font-size: 18px; background: #ffffff; color: #14232e">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ protocols }}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{ p.open }}" disabled="{{ p.off }}" style="text-align: left; border: 0; border-radius: 12px; padding: 14px 16px; background: {{ p.bg }}; color: {{ p.fg }}; display: flex; flex-direction: column; gap: 2px; min-height: 64px; cursor: {{ p.cur }}">
+<span style="font-size: 20px; font-weight: 700">{{ p.code }}</span>
+<span style="font-size: 15px">{{ p.name }}</span>
+<span style="font-size: 14px">{{ p.tag }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">No match in this prototype. Try LUAVPPPMB.</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ onProto }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toPick }}" style="align-self: flex-start; min-height: 44px; border: 0; background: transparent; color: #0b4f71; font-size: 16px; font-weight: 700; padding: 0; cursor: pointer">Change protocol</button>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.15">LUAVPPPMB</h1>
+<p style="margin: 0">Platinum, pemetrexed and pembrolizumab, every 3 weeks for 4 cycles</p>
+<p style="margin: 0; font-size: 14px; color: #3d5160">Protocol revised 1 Nov 2026</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="tq" style="font-size: 20px; font-weight: 700">What's the problem today?</label>
+<input id="tq" type="text" value="{{ tq }}" onInput="{{ tsearch }}" placeholder="Taste, rash, creatinine" autocomplete="off" style="height: 52px; box-sizing: border-box; width: 100%; border: 2px solid #5d7483; border-radius: 10px; padding: 0 14px; font-size: 18px; background: #ffffff; color: #14232e">
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 17px">{{ g.name }}</h2>
+<div style="background: #ffffff; border-radius: 12px; overflow: hidden">
+<sc-for list="{{ g.items }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.open }}" style="width: 100%; box-sizing: border-box; text-align: left; border: 0; border-bottom: 1px solid #d5dfe5; background: #ffffff; color: #14232e; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; min-height: 64px; cursor: pointer">
+<span style="font-size: 18px; font-weight: 700">{{ t.name }}</span>
+<span style="font-size: 14px; color: #3d5160">{{ t.cover }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ tnone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">Not in this prototype yet.</p></sc-if>
+<p style="margin: 0; font-size: 15px; color: #3d5160">Still to source: constipation, dry mouth, joint pain, eye symptoms, swelling, endocrine, nephritis and infusion reactions.</p>
+</sc-if>
+
+<sc-if value="{{ onTox }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ toProto }}" style="align-self: flex-start; min-height: 44px; border: 0; background: transparent; color: #0b4f71; font-size: 16px; font-weight: 700; padding: 0; cursor: pointer">Back to LUAVPPPMB</button>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.15">{{ cur.name }}</h1>
+<p style="margin: 0; color: #3d5160">{{ cur.ask }}</p>
+<p style="margin: 4px 0 0; font-size: 15px"><span style="font-weight: 700">Likely causes:</span> {{ cur.drugs }}</p>
+<p style="margin: 0; font-size: 14px; color: #3d5160">Grading: {{ cur.gsrc }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="text-align: left; border: 2px solid {{ o.line }}; border-radius: 12px; background: {{ o.bg }}; color: {{ o.fg }}; padding: 10px 14px; min-height: 52px; display: flex; gap: 12px; align-items: baseline; cursor: pointer">
+<span style="font-size: 18px; font-weight: 700; flex: 0 0 92px; white-space: nowrap">{{ o.label }}</span>
+<span style="font-size: 15px; flex: 1 1 0; min-width: 0">{{ o.def }}</span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border-radius: 12px; overflow: hidden">
+<h2 style="margin: 0; font-size: 20px; padding: 14px 16px 10px">What to do with each drug</h2>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="border-top: 1px solid #d5dfe5; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 17px; font-weight: 700">{{ r.drug }}</span>
+<span style="font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.verb }}</span>
+</div>
+<span style="font-size: 15px">{{ r.why }}</span>
+</div>
+</sc-for>
+</div>
+<div style="background: #ffffff; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px">Management</h2>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 1px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px">
+<span style="font-size: 15px; font-weight: 700; color: #0b4f71">{{ s.k }}</span>
+<span style="font-size: 13px; color: {{ s.sc }}; font-weight: {{ s.sw }}">{{ s.src }}</span>
+</div>
+<span>{{ s.v }}</span>
+</div>
+</sc-for>
+</div>
+<div style="background: #dbe8ef; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 17px">Wording for the chart</h2>
+<p style="margin: 0">{{ note }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<span style="font-weight: 700">Check the sources</span>
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="2">
+<a href="{{ l.u }}" style="display: flex; align-items: center; min-height: 44px">{{ l.t }}</a>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+</div>
+</div></template>
+<script>
+// Minimal renderer so this prototype opens on its own. Reference only; do not build on it.
+const root=document.getElementById('app'),tpl=document.getElementById('tpl').innerHTML;let app;
+const get=(c,p)=>p.trim().split('.').reduce((a,k)=>a==null?a:a[k],c);
+function ex(n,c){for(const k of [...n.childNodes]){
+ if(k.nodeType===3){k.data=k.data.replace(/{{(.*?)}}/g,(_,p)=>get(c,p)??'');continue}
+ if(k.nodeType!==1)continue;const t=k.tagName.toLowerCase();
+ if(t==='sc-if'){if(!get(c,k.getAttribute('value').slice(2,-2))){k.remove();continue}ex(k,c);k.replaceWith(...k.childNodes);continue}
+ if(t==='sc-for'){const l=get(c,k.getAttribute('list').slice(2,-2)),a=k.getAttribute('as'),o=[];for(const i of l){const d=k.cloneNode(true);ex(d,{...c,[a]:i});o.push(...d.childNodes)}k.replaceWith(...o);continue}
+ for(const at of [...k.attributes]){if(!at.value.includes('{{'))continue;const m=at.value.match(/^{{(.*?)}}$/);
+  if(/^on/.test(at.name)){k.removeAttribute(at.name);k.addEventListener(at.name.slice(2),get(c,m[1]))}
+  else if(at.name==='disabled'){if(!get(c,m[1]))k.removeAttribute('disabled')}
+  else k.setAttribute(at.name,at.value.replace(/{{(.*?)}}/g,(_,p)=>get(c,p)??''))}
+ ex(k,c)}}
+function draw(){const f=document.activeElement&&document.activeElement.id,d=document.createElement('div');d.innerHTML=tpl;ex(d,app.renderVals());root.replaceChildren(...d.childNodes);if(f){const e=document.getElementById(f);if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}}
+class DCLogic{constructor(p){this.props=p||{}}setState(s){Object.assign(this.state,s);draw()}}
+
+const PEM='Pembrolizumab', PTX='Pemetrexed', PLT='Platinum', CIS='Cisplatin', CARB='Carboplatin';
+const SILENT='The protocol has no rule for this grade.';
+const G3='Protocol: delay for any other grade 3 or higher toxicity. On recovery, consider a 25% dose decrease.';
+const chemoOpen=[['Pemetrexed and platinum','Your call',SILENT]];
+const chemoDelay=[['Pemetrexed and platinum','Delay',G3]];
+const NORULE=[['All drugs','Your call','BC Cancer gives no dose rule for this at this grade.']];
+const G3ALL=[...chemoDelay,[PEM,'Your call','If you suspect an immune cause, use SCIMMUNE.']];
+const V='Unsourced, verify', C='COSTaRS 2024', OH='Ontario Health', A='ASCO 2020', S='BC Cancer SCIMMUNE', P='BC Cancer protocol', CT='CTCAE v6.0';
+const D='https://www.bccancer.bc.ca/', LINK={
+ P:['LUAVPPPMB, revised 1 Nov 2026',D+'chemotherapy-protocols-site/Documents/Lung/LUAVPPPMB_Protocol.pdf'],
+ S:['SCIMMUNE, revised 1 Feb 2025',D+'chemotherapy-protocols-site/Documents/Supportive%20Care/SCIMMUNE_Protocol.pdf'],
+ CT:['CTCAE v6.0, July 2025','https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf'],
+ C:['COSTaRS Practice Guides, October 2024','https://decisionaid.ohri.ca/costars/COSTaRS_Practice_Guides_ENGLISH_October_2024_v5.1.pdf'],
+ OH:['Ontario Health dysgeusia algorithm','https://www.cancercareontario.ca/system/files_force/symptoms/DysguesiaAlgorithm.pdf?download=1'],
+ Z:['Systematic review of drugs for dysgeusia, 2024','https://air.unimi.it/retrieve/d4ca9713-9cfd-4e5b-ad22-b1ddc68fc8d5/PIIS2405457724001451.pdf'],
+ ZC:['Zinc and copper deficiency, case report','https://www.cambridge.org/core/product/DBD1BE8F241F51EFC2F806C3A4B109BB/core-reader'],
+ A:['ASCO neuropathy guideline, 2020','https://pubmed.ncbi.nlm.nih.gov/32663120'],
+ CIS:['BC Cancer Drug Manual: cisplatin',D+'drug-database-site/Drug%20Index/Cisplatin_monograph.pdf'],
+ PEMB:['BC Cancer Drug Manual: pembrolizumab',D+'drug-database-site/Drug%20Index/Pembrolizumab_monograph.pdf'],
+ HC:['Cisplatin product monograph, Health Canada','https://pdf.hres.ca/dpd_pm/00075483.PDF'],
+ CCO:['Cancer Care Ontario: pemetrexed regimen','https://www.cancercareontario.ca/system/files_force/PEME_LU_NSC_AP.pdf?download=1'],
+ N:['BC Cancer antiemetic protocol, SCNAUSEA','http://www.bccancer.bc.ca/chemotherapy-protocols-site/Documents/Supportive%20Care/SCNAUSEA_Protocol.pdf']
+};
+const TOX={
+ gi:{name:'Diarrhea or colitis',drugs:'pembrolizumab, pemetrexed, platinum',ask:'How many extra stools a day over baseline?',gsrc:'BC Cancer SCIMMUNE',rule:1,ds:S,L:['P','S','PEMB'],opts:[
+  ['Grade 1','Fewer than 4 extra, or colitis without symptoms',[[PEM,'Continue','SCIMMUNE: carry on with monitoring.'],...chemoOpen],[['Treat','Antidiarrheal and nursing symptom follow-up'],['Steroid','None specified']]],
+  ['Grade 2','4 to 6 extra, abdominal pain, or mucus or blood in stool',[[PEM,'Hold','Resume at grade 1 or less, after a steroid taper of at least 4 to 6 weeks.'],...chemoOpen],[['Work up','Stool cultures including C. difficile, and GI consult'],['Steroid','Prednisone 1 mg/kg/day PO. Start now if there are colitis symptoms. For diarrhea alone, start if it lasts beyond 2 to 3 days or recurs.'],['Escalate','No better within 72 hours: manage as grade 3 to 4']]],
+  ['Grade 3','7 or more extra, incontinence, ileus, fever, or severe pain',[[PEM,'Hold','Resume only at grade 1 or less, after the steroid taper. Stop permanently if grade 3 persists.'],...chemoDelay],[['First','Rule out perforation. No steroids if perforated.'],['Work up','GI consult and endoscopic evaluation'],['Steroid','Prednisone or IV methylprednisolone 1 to 2 mg/kg/day. Taper over at least 4 to 6 weeks.'],['Also','Prophylactic antibiotics'],['Escalate','No response in 1 to 5 days, or recurrence: consider infliximab, then vedolizumab']]],
+  ['Grade 4','Life-threatening colitis or perforation',[[PEM,'Stop','Permanently discontinue.'],...chemoDelay],[['First','Rule out perforation. No steroids if perforated.'],['Work up','GI consult and endoscopic evaluation'],['Steroid','Prednisone or IV methylprednisolone 1 to 2 mg/kg/day. Taper over at least 4 to 6 weeks.'],['Also','Prophylactic antibiotics'],['Escalate','No response in 1 to 5 days, or recurrence: consider infliximab, then vedolizumab']]]]},
+ lung:{name:'Breathlessness or pneumonitis',drugs:'pembrolizumab, pemetrexed',ask:'How severe is it?',gsrc:'BC Cancer SCIMMUNE',rule:1,ds:S,L:['P','S','PEMB'],opts:[
+  ['Grade 1','Imaging changes only, no symptoms',[[PEM,'Consider hold','Resume when stable, if improved.'],...chemoOpen],[['Monitor','Every 2 to 3 days. Reassess at least every 3 weeks.'],['Consider','Pulmonary and infectious disease consults'],['Escalate','Worse: manage as grade 2 or higher']]],
+  ['Grade 2','Mild to moderate symptoms, worse than baseline',[[PEM,'Hold','Resume at grade 1 or less, after a steroid taper of at least 4 weeks.'],...chemoOpen],[['Work up','High-resolution CT and pulmonary consult. Consider bronchoscopy or biopsy.'],['Steroid','Prednisone 1 to 2 mg/kg/day PO'],['Also','Monitor daily. Consider empiric antibiotics.'],['Escalate','Persisting or worse after 48 to 72 hours: manage as grade 3 to 4']]],
+  ['Grade 3–4','Severe symptoms needing oxygen, or life-threatening',[[PEM,'Stop','Permanently discontinue.'],...chemoDelay],[['First','Admit to hospital'],['Work up','Pulmonary and infectious disease consults. Consider bronchoscopy or biopsy.'],['Steroid','Prednisone or IV methylprednisolone 1 to 2 mg/kg/day. Taper over at least 4 to 6 weeks.'],['Escalate','Persisting or worse after 2 days: consider infliximab, mycophenolate, IVIG or cyclophosphamide']]]]},
+ liver:{name:'Raised liver tests',drugs:'pembrolizumab, pemetrexed',ask:'Use the worst of ALT, AST and bilirubin. SCIMMUNE starts at grade 2.',gsrc:'BC Cancer SCIMMUNE',rule:1,ds:S,L:['P','S','PEMB'],opts:[
+  ['Grade 2','ALT or AST 3 to 5 × ULN, or bilirubin 1.5 to 3 × ULN',[[PEM,'Hold','Resume when ALT and AST are 3 × ULN or less and bilirubin 1.5 × ULN or less, or at baseline.'],...chemoOpen],[['Work up','Rule out infection, malignancy and obstruction'],['Monitor','Liver tests every 3 days'],['Steroid','If it lasts beyond 3 to 5 days or worsens: prednisone 0.5 to 1 mg/kg/day. Taper over at least 4 weeks before resuming.']]],
+  ['Grade 3–4','ALT or AST over 5 × ULN, or bilirubin over 3 × ULN',[[PEM,'Stop','Permanently discontinue. Separate criteria apply with liver metastases and raised baseline tests.'],...chemoDelay],[['Work up','Hepatology or GI consult. Rule out infection, malignancy and obstruction.'],['Monitor','Liver tests every 1 to 5 days'],['Steroid','Prednisone or IV methylprednisolone 1 to 2 mg/kg/day. Taper over at least 4 weeks.'],['Escalate','Beyond 3 days, worse or recurrent: consider mycophenolate. Avoid infliximab.']]]]},
+ cbc:{name:'Low counts on day 1',drugs:'platinum, pemetrexed',ask:'Counts are × 10⁹/L.',gsrc:'BC Cancer protocol cutoffs, not CTCAE',rule:1,ds:P,L:['P','CT'],opts:[
+  ['Meets','ANC 1.5 or more, and platelets 100 or more',[[PTX,'100%','Full dose.'],[PLT,'100%','Full dose.']],[['Proceed','Counts meet the day 1 criteria']]],
+  ['Below','ANC under 1.5, or platelets under 100',[[PTX,'Delay','Until both criteria are met.'],[PLT,'Delay','Until both criteria are met.']],[['Check','Is the patient taking folic acid, and is vitamin B12 up to date?'],['If febrile','Assess and treat promptly and aggressively'],['Grading trap','Dose by these cutoffs, not by grade. CTCAE v6.0 calls an ANC of 0.5 to 1.0 grade 2. Version 5 called it grade 3.',CT]]]]},
+ renal:{name:'Falling renal function',drugs:'cisplatin, pembrolizumab',ask:'Calculated CrCl in mL/min',gsrc:'BC Cancer protocol cutoffs',rule:1,ds:P,L:['P','S'],opts:[
+  ['≥ 60','60 mL/min or more',[[CIS,'100%','Full dose.'],[PTX,'100%','Full dose.']],[['Keep in mind','A rising creatinine can also be immune nephritis. See SCIMMUNE.']]],
+  ['45 to < 60','From 45 to just under 60 mL/min',[[CIS,'80%','Or switch to the carboplatin option.'],[PTX,'100%','Full dose.']],[['Review','NSAIDs, hydration and nephrotoxic drugs'],['Keep in mind','This could also be immune nephritis. See SCIMMUNE.']]],
+  ['< 45','Under 45 mL/min',[[CIS,'Hold',''],[CARB,'Hold','The rule applies to either platinum.'],[PTX,'Hold','']],[['Review','NSAIDs, hydration and nephrotoxic drugs'],['Keep in mind','This could also be immune nephritis. See SCIMMUNE.']]]]},
+ mouth:{name:'Mucositis',drugs:'pemetrexed',ask:'Doses are for the next cycle.',gsrc:'CTCAE v6.0',rule:1,ds:P,L:['P','CT'],opts:[
+  ['Grade 0–2','At most moderate pain or ulcers, still able to eat',[[PTX,'100%','Full dose.'],[CIS,'100%','Full dose.']],[['Proceed','No dose change for mucositis']]],
+  ['Grade 3–4','Severe pain that interferes with eating, or life-threatening',[[PTX,'50%','Half of the previous dose.'],[CIS,'100%','Full dose.']],[['Limit','Discontinue treatment after two dose reductions'],['Check','Is the patient taking folic acid, and is vitamin B12 up to date?']]]]},
+ taste:{name:'Taste changes',drugs:'cisplatin. Not listed for pembrolizumab in the BC Cancer Drug Manual.',ask:'Has it changed what the patient eats?',gsrc:'CTCAE v6.0, which stops at grade 2',ds:OH,L:['OH','CT','CIS','PEMB','Z','ZC'],opts:[
+  ['Grade 1','Altered taste, no change in diet',NORULE,[['Counsel','Food tips matched to the change: metallic, bitter, salty, sweet or bland. Suggest retrying foods that became unpleasant.'],['Mouth care','Brush, floss, rinse with a bland rinse and keep the mouth moist'],['Review','Other medications that affect the mouth, with pharmacy help if needed']]],
+  ['Grade 2','Altered taste with a change in diet, unpleasant taste, or loss of taste',NORULE,[['Refer','Dietitian, with a nutrition assessment'],['Counsel','Food tips matched to the change, plus xylitol gum, lozenges or popsicles'],['Check the mouth','Look for infection, dryness and dental problems. Refer to a dentist if needed.'],['Zinc','Evidence is mixed. A 2024 review found benefit in some studies. Ontario Health advises against it for prevention in head and neck cancer.','2024 review, Ontario Health'],['If zinc is used','Set a stop date. Prolonged use has caused copper deficiency.','Case report']]]]},
+ fatigue:{name:'Fatigue',drugs:'pemetrexed, and pembrolizumab (33 to 47%)',ask:'Does rest help, and what can the patient still do?',gsrc:'CTCAE v6.0, which stops at grade 3',ds:C,L:['C','CT','PEMB','P','S'],opts:[
+  ['Grade 1','Relieved by rest',NORULE,[['Self-care','Gradual physical activity, energy planning, sleep routine and a fatigue diary']]],
+  ['Grade 2','Not relieved by rest, limits instrumental ADLs',NORULE,[['Look for a cause','Anemia, hypothyroidism, adrenal insufficiency, low mood, poor sleep. Consider CBC, TSH and morning cortisol.',V],['Self-care','Physical activity, CBT or mindfulness, sleep routine'],['Medication','Ginseng: likely effective. Methylphenidate: expert opinion.'],['Follow up','Call back in 1 to 2 days if no better']]],
+  ['Grade 3','Not relieved by rest, limits self-care',G3ALL,[['Look for a cause','Actively exclude adrenal insufficiency, hypophysitis and thyroid disease.',V],['Medication','Corticosteroids: benefits balanced with harms. Check for an endocrine cause first.'],['Follow up','Medical review if this is new']]]]},
+ nausea:{name:'Nausea or vomiting',drugs:'cisplatin, pemetrexed, and pembrolizumab (nausea 8 to 30%)',ask:'Is the patient eating and drinking?',gsrc:'CTCAE v6.0 for intake, COSTaRS for vomiting counts',ds:C,L:['N','C','CT','PEMB','P'],opts:[
+  ['Grade 1','Eating as usual. Vomiting once a day or less.',NORULE,[['Review','Is the patient taking the antiemetics as prescribed?'],['Self-care','Small frequent meals, clear fluids, fast-acting antiemetic 30 to 60 minutes before meals']]],
+  ['Grade 2','Eating less, without significant weight loss or dehydration. Vomiting 2 to 5 times a day.',NORULE,[['Step up','Check the regimen against SCNAUSEA','BC Cancer'],['Options','Rated effective: 5-HT3 antagonist, olanzapine, aprepitant. Likely effective: dexamethasone.'],['Follow up','Call back in 12 to 24 hours if no better']]],
+  ['Grade 3','Intake inadequate, needs hospital-level support. Vomiting 6 or more times a day.',G3ALL,[['First','Same-day medical assessment'],['Look for a cause','Obstruction, brain metastases, electrolytes, hepatitis, colitis, adrenal insufficiency.',V],['Next cycle','Step up prophylaxis using SCNAUSEA','BC Cancer']]]]},
+ appetite:{name:'Loss of appetite',drugs:'pemetrexed, and pembrolizumab (6 to 26%)',ask:'Is the patient losing weight?',gsrc:'CTCAE v6.0',ds:C,L:['C','CT','PEMB','P'],opts:[
+  ['Grade 1','Less appetite, eating as usual',NORULE,[['Self-care','Small frequent meals, eat most when hungriest, choose high-protein and high-calorie foods']]],
+  ['Grade 2','Eating less, without significant weight loss',NORULE,[['Refer','Dietitian, and add energy and protein drinks'],['Look for a cause','Nausea, taste change, mucositis, constipation, low mood.',V],['Medication','Corticosteroids: likely effective. Megestrol: benefits balanced with harms. Cannabinoids: not recommended.']]],
+  ['Grade 3–4','Significant weight loss or malnutrition, or life-threatening',G3ALL,[['First','Prompt medical assessment if this is new'],['Nutrition','Dietitian. Increase intake slowly because of refeeding risk.'],['Look for a cause','Include adrenal insufficiency.',V]]]]},
+ nerve:{name:'Numbness, tingling or neuropathy',drugs:'cisplatin, and pembrolizumab (1 to 4%)',ask:'Does it limit function? Any weakness?',gsrc:'CTCAE v6.0',rule:2,ds:A,L:['A','C','CT','P','S','CIS','PEMB'],opts:[
+  ['Grade 1','Mild symptoms',NORULE,[['Monitor','Ask about function and balance at each visit'],['Safety','Check hands and feet daily, good footwear, gloves for cooking',C]]],
+  ['Grade 2','Moderate symptoms, limits instrumental ADLs',[[CIS,'Consider change','Protocol: may need to stop if neuropathy is functionally important.'],['Others','Your call','If you suspect an immune cause, use SCIMMUNE.']],[['Dose','Assess delay, reduction, substitution or stopping if it is intolerable or impairs function'],['If painful','Duloxetine, though the benefit is limited'],['Avoid','Acetyl-L-carnitine for prevention']]],
+  ['Grade 3–4','Severe, limits self-care, or life-threatening',[[CIS,'Delay','Protocol: delay for grade 3 or higher. May need to stop if functionally important.'],[PTX,'Delay',G3],[PEM,'Your call','If you suspect an immune cause, use SCIMMUNE.']],[['First','Rapid weakness, facial weakness, double vision, or trouble breathing or swallowing needs immediate assessment',C],['Dose','Assess substitution or stopping'],['If painful','Duloxetine, though the benefit is limited']]]]},
+ ear:{name:'Hearing loss or tinnitus',drugs:'cisplatin (ototoxicity 31%)',ask:'What has the patient noticed?',gsrc:'CTCAE v6.0. Audiogram thresholds also apply.',rule:2,ds:V,L:['P','HC','CIS','CT'],opts:[
+  ['Grade 1','Noticed a change, no documented loss, or mild tinnitus',[[CIS,'Caution','Protocol: use caution with existing hearing loss. It gives no cutoff.'],['Others','Your call','BC Cancer gives no dose rule for this at this grade.']],[['Test','Audiogram before more cisplatin. The effect is cumulative.','Product monograph'],['Review','Aminoglycosides and loop diuretics, which can add to it','Product monograph']]],
+  ['Grade 2','Loss that limits instrumental ADLs, no hearing aid needed',[[CIS,'Consider change','Protocol: use caution with existing hearing loss. It gives no cutoff.'],['Others','Your call','BC Cancer gives no dose rule for this at this grade.']],[['Test','Audiogram before more cisplatin','Product monograph'],['Discuss','Switching to carboplatin']]],
+  ['Grade 3–4','Needs a hearing aid, limits self-care, or profound loss',[[CIS,'Delay','Protocol: delay for grade 3 or higher, and use caution with existing hearing loss.'],[PTX,'Delay',G3]],[['Discuss','Stopping cisplatin. Loss may be permanent.'],['Refer','Audiology']]]]},
+ skin:{name:'Rash or itch',drugs:'pembrolizumab (rash 1 to 29%, itch 12 to 30%), pemetrexed',ask:'How much skin is involved? Any blisters or mouth sores?',gsrc:'BC Cancer SCIMMUNE',rule:1,ds:S,L:['S','P','C','PEMB','CCO'],opts:[
+  ['Grade 1–2','30% of skin or less, with or without itch',[[PEM,'Continue','Hold if it lasts beyond 1 to 2 weeks or recurs. Resume after a steroid taper of at least 4 weeks.'],...chemoOpen],[['Treat','Topical steroid such as betamethasone, sun protection, gentle skin care'],['For itch','Moisturizer, cool compress, oatmeal bath. Antihistamine: expert opinion.',C],['If it persists','Consider biopsy. Prednisone 0.5 to 1 mg/kg/day.'],['Pemetrexed','Was dexamethasone taken around the dose? It reduces skin reactions.','Cancer Care Ontario']]],
+  ['Grade 3–4','Over 30% of skin with moderate to severe symptoms, limits self-care, or life-threatening',[[PEM,'Hold or stop','Withhold or discontinue.'],...chemoDelay],[['First','Blisters, skin pain or mucosal involvement: treat as possible SJS or TEN and arrange emergency care.',V],['Work up','Dermatology consult, and consider biopsy'],['Steroid','Prednisone or IV methylprednisolone 0.5 to 1 mg/kg/day'],['If Stevens-Johnson','Discontinue pembrolizumab. SCIMMUNE gives 1 to 2 mg/kg/day for severe reactions in general.']]]]}
+};
+const GROUPS=[['Mouth, stomach and bowel',['taste','mouth','nausea','appetite','gi']],['Energy, skin and breathing',['fatigue','skin','lung']],['Nerves and hearing',['nerve','ear']],['Blood tests',['cbc','renal','liver']]];
+const PROTOS=[['LUAVPPPMB','Platinum, pemetrexed, pembrolizumab','Lung',1],['LUAVPCPMB','Carboplatin, paclitaxel, pembrolizumab','Lung',0],['SMAJPEM','Adjuvant pembrolizumab','Melanoma',0],['GUAVPEM','Pembrolizumab','Genitourinary',0]];
+const tone=v=>/^Stop/.test(v)?['#7a1717','#ffffff']:/Hold|hold|Delay|change|Caution/.test(v)?['#ffd9a3','#4a2600']:/Your call/.test(v)?['#e3e8ec','#14232e']:/50%|80%/.test(v)?['#ffeccf','#4a2600']:['#cfe6f3','#08364d'];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={screen:'pick',tox:'gi',sel:-1,q:'',tq:''};}
+  go(s){this.setState(s);try{window.scrollTo(0,0)}catch(e){}}
+  renderVals(){
+    const s=this.state,t=TOX[s.tox],o=t.opts[s.sel],q=s.q.trim().toLowerCase();
+    const list=PROTOS.filter(p=>p.join(' ').toLowerCase().includes(q));
+    const tq=s.tq.trim().toLowerCase();
+    const groups=GROUPS.map(g=>({name:g[0],items:g[1].filter(k=>(TOX[k].name+' '+TOX[k].drugs+(k==='renal'?' creatinine':k==='skin'?' pruritus':k==='taste'?' dysgeusia':k==='cbc'?' neutropenia platelets':'')).toLowerCase().includes(tq)).map(k=>({name:TOX[k].name,cover:k==='taste'?'Other guidelines. No BC Cancer dose rule.':TOX[k].rule===1?'BC Cancer dose rule':TOX[k].rule===2?'BC Cancer caution, plus other guidelines':'Other guidelines, plus BC Cancer general rule',open:()=>this.go({screen:'tox',tox:k,sel:-1})}))})).filter(g=>g.items.length);
+    const rows=o?o[2]:[];
+    const gr=o?(/^Grade/.test(o[0])?t.name+', '+o[0].toLowerCase():s.tox==='renal'?'CrCl '+o[0].toLowerCase()+' mL/min':o[1]):'';
+    return {
+      onPick:s.screen==='pick',onProto:s.screen==='proto',onTox:s.screen==='tox',
+      q:s.q,search:e=>this.setState({q:e.target.value}),none:!list.length,
+      protocols:list.map(p=>({code:p[0],name:p[1],tag:p[3]?p[2]:p[2]+'. Not in this prototype',off:!p[3],bg:p[3]?'#0b4f71':'#dde5ea',fg:p[3]?'#ffffff':'#3d5160',cur:p[3]?'pointer':'default',open:()=>this.go({screen:'proto'})})),
+      toPick:()=>this.go({screen:'pick'}),toProto:()=>this.go({screen:'proto'}),
+      tq:s.tq,tsearch:e=>this.setState({tq:e.target.value}),tnone:!groups.length,groups,
+      links:t.L.map(k=>({t:LINK[k][0],u:LINK[k][1]})),
+      cur:t,hasSel:!!o,
+      opts:t.opts.map((x,i)=>({label:x[0],def:x[1],on:i===s.sel,bg:i===s.sel?'#0b4f71':'#ffffff',fg:i===s.sel?'#ffffff':'#14232e',line:i===s.sel?'#0b4f71':'#b9c8d1',pick:()=>this.setState({sel:i})})),
+      rows:rows.map(r=>({drug:r[0],verb:r[1],why:r[2],bg:tone(r[1])[0],fg:tone(r[1])[1]})),
+      steps:o?o[3].map(x=>{const c=x[2]||t.ds;return {k:x[0],v:x[1],src:c,sc:c===V?'#8a3b00':'#3d5160',sw:c===V?700:400}}):[],
+      note:o?gr+', on LUAVPPPMB. '+(rows.length===1&&rows[0][1]==='Your call'?'No BC Cancer dose rule at this grade. Plan: [your decision].':rows.map(r=>r[0]+': '+(r[1]==='Your call'?'[your decision]':r[1].toLowerCase())).join('. ')+'.'):''
+    };
+  }
+}
+
+app=new Component({});draw();
+</script></body></html>

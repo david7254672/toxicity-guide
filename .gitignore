@@ -1,0 +1,4 @@
+# Source PDFs are third-party documents; keep them out of the public repo
+sources/pdfs/
+.DS_Store
+.claude/

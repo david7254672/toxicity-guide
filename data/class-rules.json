@@ -1,0 +1,65 @@
+{
+ "checkpoint-inhibitor": {
+  "name": "Checkpoint inhibitors",
+  "source": "SCIMMUNE",
+  "rules": {
+   "gi": [
+    {"grades": [1], "action": "Continue", "detail": "", "src": {"id": "SCIMMUNE", "page": 5}, "status": "unchecked"},
+    {"grades": [2], "action": "Hold", "detail": "Resume at grade 1 or less. If a steroid was used, taper over at least 4 to 6 weeks first.", "src": {"id": "SCIMMUNE", "page": 5}, "status": "unchecked"},
+    {"grades": [3], "action": "Hold", "detail": "Stop permanently if grade 3 persists. Otherwise resume at grade 1 or less, after a 4 to 6 week taper.", "src": {"id": "SCIMMUNE", "page": 5}, "status": "unchecked"},
+    {"grades": [4], "action": "Stop", "detail": "Permanently discontinue.", "src": {"id": "SCIMMUNE", "page": 5}, "status": "unchecked"}
+   ],
+   "lung": [
+    {"grades": [1], "action": "Consider hold", "detail": "If withheld, resume when stable and improved.", "src": {"id": "SCIMMUNE", "page": 4}, "status": "unchecked"},
+    {"grades": [2], "action": "Hold", "detail": "At grade 1 or less, taper over at least 4 weeks before resuming.", "src": {"id": "SCIMMUNE", "page": 4}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Stop", "detail": "Permanently discontinue.", "src": {"id": "SCIMMUNE", "page": 4}, "status": "unchecked"}
+   ],
+   "liver": [
+    {"grades": [2], "action": "Hold", "detail": "Resume when ALT and AST are 3 × ULN or less and bilirubin 1.5 × ULN or less, or back to baseline.", "src": {"id": "SCIMMUNE", "page": 6}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Stop", "detail": "Permanently discontinue.", "src": {"id": "SCIMMUNE", "page": 6}, "status": "unchecked"}
+   ],
+   "nephritis": [
+    {"grades": [1], "action": "Continue", "detail": "", "src": {"id": "SCIMMUNE", "page": 7}, "status": "unchecked"},
+    {"grades": [2], "action": "Hold", "detail": "At grade 1 with steroid under 10 mg/day, taper over at least 4 weeks before resuming.", "src": {"id": "SCIMMUNE", "page": 7}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Stop", "detail": "Permanently discontinue.", "src": {"id": "SCIMMUNE", "page": 7}, "status": "unchecked"}
+   ],
+   "skin": [
+    {"grades": [1, 2], "action": "Continue", "detail": "Hold if it lasts more than 1 to 2 weeks or recurs. Resume after a taper of at least 4 weeks.", "src": {"id": "SCIMMUNE", "page": 12}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Hold or stop", "detail": "SCIMMUNE says withhold or discontinue. Consider resuming once back to grade 1 and the steroid taper is done.", "src": {"id": "SCIMMUNE", "page": 12}, "status": "unchecked"},
+    {"grades": [3, 4], "condition": "If Stevens-Johnson is suspected", "action": "Stop", "detail": "Discontinue.", "src": {"id": "SCIMMUNE", "page": 2}, "status": "interpretation",
+     "choice": "SCIMMUNE's skin chart says withhold or discontinue. Its general page lists Stevens-Johnson among severe reactions and says to discontinue, so I show discontinue for suspected SJS."}
+   ],
+   "nerve": [
+    {"grades": [1], "condition": "If you suspect an immune cause", "action": "Continue", "detail": "Monitor.", "src": {"id": "SCIMMUNE", "page": 13}, "status": "unchecked"},
+    {"grades": [2], "condition": "If you suspect an immune cause", "action": "Hold", "detail": "Resume at grade 1 or less, after a taper of at least 4 weeks.", "src": {"id": "SCIMMUNE", "page": 13}, "status": "unchecked"},
+    {"grades": [3, 4], "condition": "If you suspect an immune cause", "action": "Stop", "detail": "Discontinue.", "src": {"id": "SCIMMUNE", "page": 13}, "status": "unchecked"}
+   ],
+   "hypothyroid": [
+    {"grades": [1], "action": "Continue", "detail": "", "src": {"id": "SCIMMUNE", "page": 8}, "status": "unchecked"},
+    {"grades": [2], "action": "Consider hold", "detail": "", "src": {"id": "SCIMMUNE", "page": 8}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Hold", "detail": "SCIMMUNE gives no criteria for resuming.", "src": {"id": "SCIMMUNE", "page": 8}, "status": "unchecked"}
+   ],
+   "hyperthyroid": [
+    {"grades": [1], "action": "Continue", "detail": "", "src": {"id": "SCIMMUNE", "page": 9}, "status": "unchecked"},
+    {"grades": [2], "action": "Consider hold", "detail": "", "src": {"id": "SCIMMUNE", "page": 9}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Hold", "detail": "If improved, taper any steroid over at least 4 weeks before resuming.", "src": {"id": "SCIMMUNE", "page": 9}, "status": "unchecked"}
+   ],
+   "hypophysitis": [
+    {"grades": [1], "action": "Continue", "detail": "", "src": {"id": "SCIMMUNE", "page": 10}, "status": "unchecked"},
+    {"grades": [2, 3, 4], "action": "Consider hold", "detail": "If improved, taper any steroid over at least 4 weeks before resuming.", "src": {"id": "SCIMMUNE", "page": 10}, "status": "unchecked"}
+   ],
+   "adrenal": [
+    {"grades": [1], "action": "Continue", "detail": "", "src": {"id": "SCIMMUNE", "page": 11}, "status": "unchecked"},
+    {"grades": [2], "action": "Hold if labs abnormal", "detail": "Withhold if labs or pituitary scan are abnormal. If improved, taper over at least 4 weeks before resuming.", "src": {"id": "SCIMMUNE", "page": 11}, "status": "unchecked"},
+    {"grades": [3, 4], "action": "Hold", "detail": "Consider permanent discontinuation for grade 4.", "src": {"id": "SCIMMUNE", "page": 11}, "status": "unchecked"}
+   ],
+   "infusion": [
+    {"levels": ["mild"], "action": "Continue with care", "detail": "May continue with close monitoring. Consider premedication with acetaminophen and an antihistamine.", "src": {"id": "SCIMMUNE", "page": 1}, "status": "unchecked"},
+    {"levels": ["severe"], "action": "Stop", "detail": "Discontinue the infusion and treat.", "src": {"id": "SCIMMUNE", "page": 1}, "status": "unchecked"}
+   ],
+   "other-immune": [
+    {"levels": ["severe"], "action": "Stop", "detail": "Discontinue if severe or clinically significant.", "src": {"id": "SCIMMUNE", "page": 2}, "status": "unchecked"}
+   ]
+  }
+ }
+}

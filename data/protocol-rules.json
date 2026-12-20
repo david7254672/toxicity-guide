@@ -1,0 +1,3404 @@
+{
+ "LUAVPPPMB": {
+  "code": "LUAVPPPMB",
+  "title": "Platinum, pemetrexed and pembrolizumab",
+  "site": "Lung",
+  "schedule": "Every 3 weeks for 4 cycles, then maintenance (LUAVPPMBM)",
+  "source": "LUAVPPPMB",
+  "revised": "2026-11-01",
+  "drugs": [
+   {
+    "id": "pembrolizumab",
+    "name": "Pembrolizumab",
+    "class": "checkpoint-inhibitor"
+   },
+   {
+    "id": "pemetrexed",
+    "name": "Pemetrexed"
+   },
+   {
+    "id": "cisplatin",
+    "name": "CISplatin"
+   },
+   {
+    "id": "carboplatin",
+    "name": "CARBOplatin",
+    "note": "if used instead of CISplatin"
+   }
+  ],
+  "specificTables": [
+   "cbc",
+   "renal",
+   "mouth",
+   "nephritis"
+  ],
+  "general": [
+   {
+    "drugs": [
+     "pemetrexed",
+     "cisplatin",
+     "carboplatin"
+    ],
+    "minGrade": 3,
+    "action": "Delay",
+    "detail": "Delay until it resolves, then resume with a 25% dose decrease if the attending oncologist thinks it appropriate to resume.",
+    "src": {
+     "id": "LUAVPPPMB",
+     "page": 3
+    },
+    "status": "unchecked"
+   },
+   {
+    "drugs": [
+     "pembrolizumab"
+    ],
+    "minGrade": 3,
+    "action": "Delay",
+    "detail": "No dose changes for pembrolizumab. Delay; if you suspect an immune cause, manage by SCIMMUNE.",
+    "src": {
+     "id": "LUAVPPPMB",
+     "page": 3
+    },
+    "status": "interpretation",
+    "choice": "The protocol says to delay treatment for any other grade 3 or higher toxicity, and that pembrolizumab toxicity is managed by treatment delay. I read that as delaying pembrolizumab too, with no dose change."
+   }
+  ],
+  "labTables": {
+   "cbc": {
+    "prompt": "Day 1 counts",
+    "inputs": [
+     {
+      "id": "anc",
+      "label": "ANC",
+      "unit": "× 10⁹/L"
+     },
+     {
+      "id": "plt",
+      "label": "Platelets",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "LUAVPPPMB",
+     "page": 3
+    },
+    "levels": [
+     {
+      "key": "meets",
+      "label": "Meets",
+      "definition": "ANC 1.5 or more, and platelets 100 or more",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.5
+        },
+        {
+         "input": "plt",
+         "gte": 100
+        }
+       ]
+      }
+     },
+     {
+      "key": "below",
+      "label": "Below",
+      "definition": "ANC under 1.5, or platelets under 100",
+      "test": {
+       "any": [
+        {
+         "input": "anc",
+         "lt": 1.5
+        },
+        {
+         "input": "plt",
+         "lt": 100
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "renal": {
+    "prompt": "Calculated creatinine clearance",
+    "inputs": [
+     {
+      "id": "crcl",
+      "label": "CrCl",
+      "unit": "mL/min"
+     }
+    ],
+    "src": {
+     "id": "LUAVPPPMB",
+     "page": 3
+    },
+    "levels": [
+     {
+      "key": "gte60",
+      "label": "60 or more",
+      "definition": "CrCl 60 mL/min or more",
+      "test": {
+       "all": [
+        {
+         "input": "crcl",
+         "gte": 60
+        }
+       ]
+      }
+     },
+     {
+      "key": "45to60",
+      "label": "45 to under 60",
+      "definition": "CrCl 45 to under 60 mL/min",
+      "test": {
+       "all": [
+        {
+         "input": "crcl",
+         "gte": 45
+        },
+        {
+         "input": "crcl",
+         "lt": 60
+        }
+       ]
+      }
+     },
+     {
+      "key": "lt45",
+      "label": "Under 45",
+      "definition": "CrCl under 45 mL/min",
+      "test": {
+       "all": [
+        {
+         "input": "crcl",
+         "lt": 45
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "rules": {
+   "cbc": [
+    {
+     "drugs": [
+      "pemetrexed",
+      "cisplatin",
+      "carboplatin"
+     ],
+     "levels": [
+      "meets"
+     ],
+     "action": "100%",
+     "detail": "Full dose.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "pemetrexed",
+      "cisplatin",
+      "carboplatin"
+     ],
+     "levels": [
+      "below"
+     ],
+     "action": "Delay",
+     "detail": "Until ANC is 1.5 or more and platelets 100 or more.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "pembrolizumab"
+     ],
+     "levels": [
+      "below"
+     ],
+     "action": "Your call",
+     "detail": "The counts table names no drug, and pembrolizumab has no dose changes.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "no_rule",
+     "choice": "The protocol's counts table has a single dose column and names no drug. Whether to give pembrolizumab while chemotherapy waits is not stated, so I left it to you."
+    }
+   ],
+   "renal": [
+    {
+     "drugs": [
+      "cisplatin",
+      "pemetrexed"
+     ],
+     "levels": [
+      "gte60"
+     ],
+     "action": "100%",
+     "detail": "Full dose.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "cisplatin"
+     ],
+     "levels": [
+      "45to60"
+     ],
+     "action": "80%",
+     "detail": "80% CISplatin, or switch to the CARBOplatin option.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "pemetrexed"
+     ],
+     "levels": [
+      "45to60"
+     ],
+     "action": "100%",
+     "detail": "Full dose.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "cisplatin"
+     ],
+     "levels": [
+      "lt45"
+     ],
+     "action": "Hold",
+     "detail": "",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "pemetrexed"
+     ],
+     "levels": [
+      "lt45"
+     ],
+     "action": "Hold",
+     "detail": "Hold whichever platinum is used.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "carboplatin"
+     ],
+     "levels": [
+      "gte60",
+      "45to60"
+     ],
+     "action": "Your call",
+     "detail": "The kidney table covers CISplatin only. The CARBOplatin dose is already calculated from GFR (AUC 5).",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": "3, 4"
+     },
+     "status": "no_rule"
+    },
+    {
+     "drugs": [
+      "carboplatin"
+     ],
+     "levels": [
+      "lt45"
+     ],
+     "action": "Your call",
+     "detail": "No rule holds CARBOplatin itself. Pemetrexed is held either way, so the regimen waits.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "no_rule",
+     "choice": "The prototype held CARBOplatin here. On the page, 'Hold regardless of type of platinum' sits in the pemetrexed column: it holds pemetrexed whichever platinum is used. Nothing holds CARBOplatin itself."
+    },
+    {
+     "drugs": [
+      "pembrolizumab"
+     ],
+     "levels": [
+      "gte60",
+      "45to60",
+      "lt45"
+     ],
+     "action": "Your call",
+     "detail": "No kidney dose rule. If you suspect immune nephritis, see that page.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "no_rule"
+    }
+   ],
+   "mouth": [
+    {
+     "drugs": [
+      "cisplatin",
+      "pemetrexed"
+     ],
+     "grades": [
+      0,
+      1,
+      2
+     ],
+     "action": "100%",
+     "detail": "Full dose for the next cycle.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "cisplatin"
+     ],
+     "grades": [
+      3,
+      4
+     ],
+     "action": "100%",
+     "detail": "Full dose for the next cycle.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "pemetrexed"
+     ],
+     "grades": [
+      3,
+      4
+     ],
+     "action": "50%",
+     "detail": "50% of the previous dose for the next cycle. Stop treatment after two dose reductions.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "carboplatin"
+     ],
+     "grades": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Your call",
+     "detail": "The mucositis table names CISplatin and pemetrexed only.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "no_rule",
+     "choice": "Mucositis has its own table in the protocol, so I did not apply the general grade 3 rule to CARBOplatin. You could argue it applies."
+    }
+   ],
+   "nephritis": [
+    {
+     "drugs": [
+      "pemetrexed",
+      "cisplatin",
+      "carboplatin"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Use CrCl table",
+     "detail": "Dose by calculated CrCl: see the kidney function page.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 3
+     },
+     "status": "interpretation",
+     "choice": "Kidney function has its own table in the protocol, so I point there rather than applying the general grade 3 rule."
+    }
+   ],
+   "nerve": [
+    {
+     "drugs": [
+      "cisplatin"
+     ],
+     "grades": [
+      2
+     ],
+     "action": "Your call",
+     "detail": "No grade rule. The protocol warns that CISplatin may have to be stopped if functionally important neuropathy develops, and to take care with existing neuropathy.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 5
+     },
+     "status": "no_rule",
+     "choice": "The prototype said 'Consider change'. That was Claude's wording, not the protocol's, so I replaced it with the protocol's own caution."
+    },
+    {
+     "drugs": [
+      "cisplatin"
+     ],
+     "grades": [
+      3,
+      4
+     ],
+     "action": "Delay",
+     "detail": "General rule: delay until resolved, then 25% dose decrease if appropriate to resume. The protocol also warns CISplatin may have to be stopped if neuropathy is functionally important.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": "3, 5"
+     },
+     "status": "unchecked"
+    }
+   ],
+   "ear": [
+    {
+     "drugs": [
+      "cisplatin"
+     ],
+     "grades": [
+      1,
+      2
+     ],
+     "action": "Your call",
+     "detail": "No grade rule. The protocol says to use CISplatin with caution in patients with existing hearing loss.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 5
+     },
+     "status": "no_rule",
+     "choice": "The prototype said 'Caution' at grade 1 and 'Consider change' at grade 2. The protocol's caution is about hearing loss before treatment, and gives no grade rule, so I show it as your call."
+    }
+   ],
+   "infusion": [
+    {
+     "drugs": [
+      "pembrolizumab"
+     ],
+     "levels": [
+      "mild"
+     ],
+     "action": "Continue with care",
+     "detail": "Close monitoring, a slower rate and premedication.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "pembrolizumab"
+     ],
+     "levels": [
+      "severe"
+     ],
+     "action": "Stop",
+     "detail": "Discontinue pembrolizumab with grade 3 or 4 reactions.",
+     "src": {
+      "id": "LUAVPPPMB",
+      "page": 4
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "management": {
+   "cbc": {
+    "below": [
+     {
+      "label": "Vitamins",
+      "text": "Check folic acid 0.4 mg daily and vitamin B12 every 9 weeks are being given. Without them, febrile neutropenia from pemetrexed is more common.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": "2, 4"
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "If febrile",
+      "text": "Assess fever or other signs of infection promptly and treat aggressively.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "renal": {
+    "*": [
+     {
+      "label": "Review",
+      "text": "Avoid NSAIDs, which slow pemetrexed clearance. Encourage oral hydration. Avoid nephrotoxic drugs such as aminoglycosides.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Keep in mind",
+      "text": "A rising creatinine on pembrolizumab can be immune nephritis. See the immune nephritis page.",
+      "src": {
+       "id": "SCIMMUNE",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "nausea": {
+    "*": [
+     {
+      "label": "This regimen",
+      "text": "Highly emetogenic: use the SCNAUSEA regimen for highly emetogenic chemotherapy.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "skin": {
+    "*": [
+     {
+      "label": "Pemetrexed rash prevention",
+      "text": "Dexamethasone 8 to 12 mg PO before treatment, then 4 mg PO every 12 hours for 4 doses. Check it was taken.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "infusion": {
+    "mild": [
+     {
+      "label": "Next time",
+      "text": "Premedicate 30 minutes before: diphenhydrAMINE 50 mg PO, acetaminophen 325 to 975 mg PO and hydrocortisone 25 mg IV.",
+      "src": {
+       "id": "LUAVPPPMB",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  }
+ },
+ "BRAJACT": {
+  "code": "BRAJACT",
+  "title": "DOXOrubicin and cyclophosphamide, then PACLitaxel (AC-T)",
+  "site": "Breast",
+  "schedule": "AC every 21 days for 4 cycles, then PACLitaxel every 21 days for 4 cycles",
+  "source": "BRAJACT",
+  "revised": "2026-06-01",
+  "drugs": [
+   {
+    "id": "doxorubicin",
+    "name": "DOXOrubicin",
+    "note": "cycles 1 to 4"
+   },
+   {
+    "id": "cyclophosphamide",
+    "name": "Cyclophosphamide",
+    "note": "cycles 1 to 4"
+   },
+   {
+    "id": "paclitaxel",
+    "name": "PACLitaxel",
+    "note": "cycles 5 to 8"
+   }
+  ],
+  "specificTables": [
+   "cbc",
+   "liver",
+   "nerve",
+   "infusion"
+  ],
+  "general": [],
+  "labTables": {
+   "cbc": {
+    "prompt": "Day 1 counts",
+    "pick": "worst",
+    "inputs": [
+     {
+      "id": "anc",
+      "label": "ANC",
+      "unit": "× 10⁹/L"
+     },
+     {
+      "id": "plt",
+      "label": "Platelets",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "BRAJACT",
+     "page": 3
+    },
+    "levels": [
+     {
+      "key": "meets",
+      "label": "Meets",
+      "definition": "ANC 1.5 or more, and platelets 90 or more",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.5
+        },
+        {
+         "input": "plt",
+         "gte": 90
+        }
+       ]
+      }
+     },
+     {
+      "key": "mid",
+      "label": "Middle",
+      "definition": "ANC 1.0 to under 1.5, or platelets 70 to under 90",
+      "test": {
+       "any": [
+        {
+         "input": "anc",
+         "gte": 1.0,
+         "lt": 1.5
+        },
+        {
+         "input": "plt",
+         "gte": 70,
+         "lt": 90
+        }
+       ]
+      }
+     },
+     {
+      "key": "low",
+      "label": "Low",
+      "definition": "ANC under 1.0, or platelets under 70",
+      "test": {
+       "any": [
+        {
+         "input": "anc",
+         "lt": 1.0
+        },
+        {
+         "input": "plt",
+         "lt": 70
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "labNotes": {
+   "renal": [
+    {
+     "label": "Cyclophosphamide",
+     "text": "Dose modification may be required for cyclophosphamide. Refer to the BC Cancer Drug Manual.",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "rules": {
+   "cbc": [
+    {
+     "drugs": [
+      "doxorubicin",
+      "cyclophosphamide"
+     ],
+     "levels": [
+      "meets"
+     ],
+     "action": "100%",
+     "detail": "Full dose of both drugs (AC cycles).",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "doxorubicin",
+      "cyclophosphamide"
+     ],
+     "levels": [
+      "mid"
+     ],
+     "action": "75%",
+     "detail": "75% of both drugs (AC cycles).",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "doxorubicin",
+      "cyclophosphamide"
+     ],
+     "levels": [
+      "low"
+     ],
+     "action": "Delay",
+     "detail": "",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "levels": [
+      "meets"
+     ],
+     "action": "100%",
+     "detail": "175 mg/m² (PACLitaxel cycles).",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "levels": [
+      "mid"
+     ],
+     "action": "150 mg/m²",
+     "detail": "Reduce from 175 to 150 mg/m² (PACLitaxel cycles).",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "levels": [
+      "low"
+     ],
+     "action": "Delay",
+     "detail": "",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "liver": [
+    {
+     "drugs": [
+      "doxorubicin",
+      "paclitaxel"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Your call",
+     "detail": "The protocol says a dose change is required for DOXOrubicin and PACLitaxel in hepatic dysfunction, and refers to the BC Cancer Drug Manual. The grades on this page are SCIMMUNE's, for immune hepatitis.",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "no_rule"
+    }
+   ],
+   "nerve": [
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Your call",
+     "detail": "Dose change or stopping PACLitaxel may be required. Refer to the BC Cancer Drug Manual.",
+     "src": {
+      "id": "BRAJACT",
+      "page": 3
+     },
+     "status": "no_rule"
+    }
+   ],
+   "infusion": [
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "levels": [
+      "mild"
+     ],
+     "condition": "Mild: flushing, rash or itch",
+     "action": "Continue",
+     "detail": "Complete the infusion with bedside supervision. No treatment needed.",
+     "src": {
+      "id": "BRAJACT",
+      "page": 4
+     },
+     "status": "interpretation",
+     "choice": "The protocol grades paclitaxel reactions as mild, moderate and severe with its own examples, not CTCAE grades. I put mild and moderate under grade 1 to 2 and severe under grade 3 to 4. Match the patient to the protocol's examples."
+    },
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "levels": [
+      "mild"
+     ],
+     "condition": "Moderate: moderate rash or flushing, mild dyspnea, chest discomfort, mild hypotension",
+     "action": "Stop, then resume slowly",
+     "detail": "Stop the infusion. diphenhydrAMINE 50 mg IV and hydrocortisone 100 mg IV. After recovery, restart at 20, 30, 40 then 60 mL/h for 5 minutes each, then full rate. If it recurs, discontinue PACLitaxel.",
+     "src": {
+      "id": "BRAJACT",
+      "page": 4
+     },
+     "status": "interpretation",
+     "choice": "The protocol grades paclitaxel reactions as mild, moderate and severe with its own examples, not CTCAE grades. I put mild and moderate under grade 1 to 2 and severe under grade 3 to 4. Match the patient to the protocol's examples."
+    },
+    {
+     "drugs": [
+      "paclitaxel"
+     ],
+     "levels": [
+      "severe"
+     ],
+     "action": "Stop",
+     "detail": "Stop the infusion. IV antihistamine and steroid; epinephrine or bronchodilators if needed. Discontinue PACLitaxel. BRAJPN is an alternative protocol.",
+     "src": {
+      "id": "BRAJACT",
+      "page": 4
+     },
+     "status": "interpretation",
+     "choice": "The protocol grades paclitaxel reactions as mild, moderate and severe with its own examples, not CTCAE grades. I put mild and moderate under grade 1 to 2 and severe under grade 3 to 4. Match the patient to the protocol's examples."
+    }
+   ]
+  },
+  "management": {
+   "cbc": {
+    "*": [
+     {
+      "label": "If febrile",
+      "text": "Febrile neutropenia risk is 10 to 20%. Assess fever promptly and treat aggressively. Consider filgrastim or pegfilgrastim with risk factors: prior chemotherapy or radiation, persistent neutropenia, recent surgery or open wounds, liver or kidney dysfunction, or over 65 on full dose.",
+      "src": {
+       "id": "BRAJACT",
+       "page": "1, 3"
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "nausea": {
+    "*": [
+     {
+      "label": "This regimen",
+      "text": "AC cycles: highly emetogenic, use SCNAUSEA. PACLitaxel cycles: extra antiemetics are not usually needed.",
+      "src": {
+       "id": "BRAJACT",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "infusion": {
+    "*": [
+     {
+      "label": "Premedication",
+      "text": "Before every PACLitaxel: dexamethasone 20 mg IV 45 minutes before; diphenhydrAMINE 50 mg IV and famotidine 20 mg IV 30 minutes before.",
+      "src": {
+       "id": "BRAJACT",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "After a reaction",
+      "text": "Re-challenge premedication: dexamethasone 20 mg PO 12 and 6 hours before, plus dexamethasone 20 mg, diphenhydrAMINE 50 mg and famotidine 20 mg IV 30 minutes before.",
+      "src": {
+       "id": "BRAJACT",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "aches": {
+    "2": [
+     {
+      "label": "PACLitaxel aches",
+      "text": "Grade 2 or more not relieved by NSAIDs or acetaminophen with codeine: limited studies suggest predniSONE 10 mg PO BID for 5 days starting 24 hours after PACLitaxel, or gabapentin 300 mg the day before, 300 mg BID on the treatment day, then 300 mg TID for 7 to 10 days.",
+      "src": {
+       "id": "BRAJACT",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ],
+    "3": [
+     {
+      "label": "PACLitaxel aches",
+      "text": "Grade 2 or more not relieved by NSAIDs or acetaminophen with codeine: limited studies suggest predniSONE 10 mg PO BID for 5 days starting 24 hours after PACLitaxel, or gabapentin 300 mg the day before, 300 mg BID on the treatment day, then 300 mg TID for 7 to 10 days.",
+      "src": {
+       "id": "BRAJACT",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "cardiac": {
+    "*": [
+     {
+      "label": "DOXOrubicin",
+      "text": "Cardiotoxic: use with caution, if at all, with severe hypertension or cardiac dysfunction. Cardiac assessment if the lifetime dose will exceed 450 mg/m². LVEF under 55% is an exclusion.",
+      "src": {
+       "id": "BRAJACT",
+       "page": "1, 4"
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  }
+ },
+ "GIAJFFOX": {
+  "code": "GIAJFFOX",
+  "title": "Adjuvant FOLFOX (oxaliplatin, fluorouracil, leucovorin)",
+  "site": "Colorectal",
+  "schedule": "Every 14 days for 6 cycles (low-risk stage III) or 12 cycles (high-risk)",
+  "source": "GIAJFFOX",
+  "revised": "2026-05-01",
+  "drugs": [
+   {
+    "id": "oxaliplatin",
+    "name": "Oxaliplatin"
+   },
+   {
+    "id": "fluorouracil",
+    "name": "Fluorouracil",
+    "note": "IV push and 46-hour infusion"
+   },
+   {
+    "id": "leucovorin",
+    "name": "Leucovorin"
+   }
+  ],
+  "specificTables": [
+   "anc",
+   "plt",
+   "gi",
+   "mouth",
+   "nerve"
+  ],
+  "general": [],
+  "labTables": {
+   "anc": {
+    "prompt": "Day 1 ANC",
+    "inputs": [
+     {
+      "id": "anc",
+      "label": "ANC",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "GIAJFFOX",
+     "page": 4
+    },
+    "levels": [
+     {
+      "key": "g1",
+      "label": "1.2 or more",
+      "definition": "Protocol grade 1",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.2
+        }
+       ]
+      }
+     },
+     {
+      "key": "g2",
+      "label": "1.0 to under 1.2",
+      "definition": "Protocol grade 2",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.0,
+         "lt": 1.2
+        }
+       ]
+      }
+     },
+     {
+      "key": "g3",
+      "label": "0.5 to under 1.0",
+      "definition": "Protocol grade 3",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 0.5,
+         "lt": 1.0
+        }
+       ]
+      }
+     },
+     {
+      "key": "g4",
+      "label": "Under 0.5",
+      "definition": "Protocol grade 4",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "lt": 0.5
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "plt": {
+    "prompt": "Day 1 platelets",
+    "inputs": [
+     {
+      "id": "plt",
+      "label": "Platelets",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "GIAJFFOX",
+     "page": 4
+    },
+    "levels": [
+     {
+      "key": "g1",
+      "label": "75 or more",
+      "definition": "Protocol grade 1",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "gte": 75
+        }
+       ]
+      }
+     },
+     {
+      "key": "g2",
+      "label": "50 to under 75",
+      "definition": "Protocol grade 2",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "gte": 50,
+         "lt": 75
+        }
+       ]
+      }
+     },
+     {
+      "key": "g3",
+      "label": "10 to under 50",
+      "definition": "Protocol grade 3",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "gte": 10,
+         "lt": 50
+        }
+       ]
+      }
+     },
+     {
+      "key": "g4",
+      "label": "Under 10",
+      "definition": "Protocol grade 4",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "lt": 10
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "labNotes": {
+   "cbc": [
+    {
+     "label": "Counts",
+     "text": "This protocol doses ANC and platelets in separate tables. Use the 'Neutrophils (ANC) on day 1' and 'Platelets on day 1' pages.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    }
+   ],
+   "renal": [
+    {
+     "label": "Kidney",
+     "text": "No kidney dose table. Interrupt oxaliplatin if hemolytic uremic syndrome is suspected (hematocrit under 25%, platelets under 100, creatinine 135 micromol/L or more); stop it permanently if confirmed.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "rules": {
+   "anc": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "levels": [
+      "g1"
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "levels": [
+      "g2"
+     ],
+     "action": "Hold",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 4 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "g3",
+      "g4"
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 4 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then oxaliplatin down 1 level (oxaliplatin 85 → 65 → 50 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "g3"
+     ],
+     "action": "Hold",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 4 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then: same fluorouracil dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "g4"
+     ],
+     "action": "Hold, then omit push and −1 infusion",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 4 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then omit the IV push and reduce the infusion 1 level (push 400 → 320 → 200 mg/m², infusion 2400 → 1900 → 1500 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "levels": [
+      "g2",
+      "g3",
+      "g4"
+     ],
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "plt": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "levels": [
+      "g1"
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "levels": [
+      "g2"
+     ],
+     "action": "Hold",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 4 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "g3"
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 4 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then oxaliplatin down 1 level (oxaliplatin 85 → 65 → 50 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "g4"
+     ],
+     "action": "Hold, then −2 levels",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 4 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then oxaliplatin down 2 levels (oxaliplatin 85 → 65 → 50 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "g3",
+      "g4"
+     ],
+     "action": "Hold",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 4 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then: same fluorouracil dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "levels": [
+      "g2",
+      "g3",
+      "g4"
+     ],
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "gi": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "grades": [
+      1
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      2
+     ],
+     "action": "Hold",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 4 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "action": "Hold",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 4 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then: same oxaliplatin dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "grades": [
+      3
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 4 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then push and infusion down 1 level (push 400 → 320 → 200 mg/m², infusion 2400 → 1900 → 1500 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      4
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 4 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 4 weeks: discontinue. Then oxaliplatin, push and infusion down 1 level (oxaliplatin 85 → 65 → 50 mg/m²; push 400 → 320 → 200 mg/m², infusion 2400 → 1900 → 1500 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "grades": [
+      2,
+      3,
+      4
+     ],
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "mouth": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "grades": [
+      0,
+      1
+     ],
+     "condition": "Grade 0 to 1",
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      2
+     ],
+     "condition": "Grade 2: painful but can eat",
+     "action": "Hold",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3: cannot eat",
+     "action": "Hold",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same oxaliplatin dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3: cannot eat",
+     "action": "Hold, then −1 level",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then push and infusion down 1 level (push 400 → 320 → 200 mg/m², infusion 2400 → 1900 → 1500 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      4
+     ],
+     "condition": "Grade 4: mucosal necrosis or needs enteral support",
+     "action": "Hold, then −1 level",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then oxaliplatin, push and infusion down 1 level. After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "grades": [
+      2,
+      3,
+      4
+     ],
+     "condition": "Grade 2 or more",
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "nerve": [
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      1
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level, whatever the duration.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      2
+     ],
+     "condition": "Lasting 1 to 7 days, or more than 7 days",
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      2
+     ],
+     "condition": "Still present at the start of the next cycle",
+     "action": "−1 level",
+     "detail": "Down 1 dose level (oxaliplatin 85 → 65 → 50 mg/m²).",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3, lasting 1 to 7 days or more than 7 days",
+     "action": "−1 level",
+     "detail": "Down 1 dose level the first time, and again the second time (oxaliplatin 85 → 65 → 50 mg/m²).",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3, still present at the start of the next cycle",
+     "action": "Discontinue",
+     "detail": "After good recovery from grade 3 (not grade 4), re-challenge may be considered one level below the dose given when neuropathy developed.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      4
+     ],
+     "condition": "Grade 4",
+     "action": "Discontinue",
+     "detail": "Discontinue therapy.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Your call",
+     "detail": "The neurotoxicity table covers oxaliplatin only.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 3
+     },
+     "status": "no_rule"
+    }
+   ],
+   "infusion": [
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "mild"
+     ],
+     "action": "Continue with premedication",
+     "detail": "Grade 1 or 2 acute hypersensitivity: no oxaliplatin dose change. Continue with standard hypersensitivity premedication, and consider slowing the infusion from 2 hours to 4 to 6 hours.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    }
+   ],
+   "lung": [
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Interrupt",
+     "detail": "Interrupt oxaliplatin if symptoms suggest pulmonary fibrosis: non-productive cough, dyspnea, crackles, hypoxia, tachypnea or infiltrates on imaging. Discontinue if confirmed.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    }
+   ],
+   "cardiac": [
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "any"
+     ],
+     "action": "Stop",
+     "detail": "Cardiac symptoms, including signs of ischemia or arrhythmia, are an indication to discontinue. Urgent cardiac assessment. Re-challenge with fluorouracil or capecitabine is generally not recommended. Record it in the allergy profile.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "any"
+     ],
+     "condition": "If QT prolongation",
+     "action": "Stop",
+     "detail": "Discontinue oxaliplatin if QT prolongation occurs.",
+     "src": {
+      "id": "GIAJFFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "management": {
+   "nausea": {
+    "*": [
+     {
+      "label": "This regimen",
+      "text": "Moderately emetogenic: use SCNAUSEA.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 1
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "gi": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "This protocol grades diarrhea by its own table: grade 1, 2 to 3 more stools a day; grade 2, 4 to 6 or nocturnal stools; grade 3, 7 to 9, incontinence or malabsorption; grade 4, 10 or more, grossly bloody ostomy output, needing parenteral support, or dehydration.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Diarrhea",
+      "text": "Patients should report mild diarrhea lasting over 24 hours or moderate diarrhea. Loperamide for mild diarrhea. Diarrhea can raise the INR on warfarin.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "DPD deficiency",
+      "text": "Severe, unexpected diarrhea, stomatitis, neutropenia or neurotoxicity can reflect DPD deficiency (about 3% of people).",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "mouth": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "Grade 1: painless ulcers, redness or mild soreness. Grade 2: painful but can eat. Grade 3: painful and cannot eat. Grade 4: mucosal necrosis or needs enteral support.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 5
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "No ice chips",
+      "text": "Do not use cryotherapy: it can worsen oxaliplatin throat dysesthesia.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "nerve": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "Grade 1: short-lived paresthesias that resolve, no effect on function. Grade 2: interferes with function but not ADL. Grade 3: pain or impairment that interferes with ADL. Grade 4: persistent, disabling or life-threatening.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Throat dysesthesia",
+      "text": "Pharyngo-laryngeal dysesthesia: same dose level. If it happens during the infusion, stop, check oxygen saturation, give an anxiolytic if normal, and restart slower; lengthen the infusion in later cycles. Avoid cold drinks and cold air for 3 to 5 days after oxaliplatin.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "anc": {
+    "*": [
+     {
+      "label": "If febrile",
+      "text": "Assess fever or other signs of infection promptly and treat aggressively.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "infusion": {
+    "*": [
+     {
+      "label": "Premedication",
+      "text": "After a grade 1 or 2 reaction: dexamethasone 20 mg IV 45 minutes before oxaliplatin; diphenhydrAMINE 50 mg IV and famotidine 20 mg IV 30 minutes before.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 1
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Hypersensitivity or throat dysesthesia?",
+      "text": "Hypersensitivity: bronchospasm, laryngospasm, low oxygen saturation, itch; treat with oxygen, steroids, epinephrine, bronchodilators. Throat dysesthesia: normal saturation, cold-triggered, trouble swallowing; anxiolytic and observation.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 5
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "cardiac": {
+    "*": [
+     {
+      "label": "QT",
+      "text": "Correct electrolytes before treatment. ECG at baseline and periodically with cardiac disease, arrhythmia, QT-prolonging drugs or electrolyte problems.",
+      "src": {
+       "id": "GIAJFFOX",
+       "page": 6
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  }
+ },
+ "GIFOLFOX": {
+  "code": "GIFOLFOX",
+  "title": "Palliative FOLFOX (oxaliplatin, fluorouracil, leucovorin)",
+  "site": "Colorectal",
+  "schedule": "Every 14 days until progression or unacceptable toxicity",
+  "source": "GIFOLFOX",
+  "revised": "2026-05-01",
+  "drugs": [
+   {
+    "id": "oxaliplatin",
+    "name": "Oxaliplatin"
+   },
+   {
+    "id": "fluorouracil",
+    "name": "Fluorouracil",
+    "note": "46-hour infusion; IV push optional"
+   },
+   {
+    "id": "leucovorin",
+    "name": "Leucovorin"
+   }
+  ],
+  "specificTables": [
+   "anc",
+   "plt",
+   "gi",
+   "mouth",
+   "nerve"
+  ],
+  "general": [],
+  "labTables": {
+   "anc": {
+    "prompt": "Day 1 ANC",
+    "inputs": [
+     {
+      "id": "anc",
+      "label": "ANC",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "GIFOLFOX",
+     "page": 5
+    },
+    "levels": [
+     {
+      "key": "g1",
+      "label": "1.2 or more",
+      "definition": "Protocol grade 1",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.2
+        }
+       ]
+      }
+     },
+     {
+      "key": "g2",
+      "label": "1.0 to under 1.2",
+      "definition": "Protocol grade 2",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.0,
+         "lt": 1.2
+        }
+       ]
+      }
+     },
+     {
+      "key": "g3",
+      "label": "0.5 to under 1.0",
+      "definition": "Protocol grade 3",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 0.5,
+         "lt": 1.0
+        }
+       ]
+      }
+     },
+     {
+      "key": "g4",
+      "label": "Under 0.5",
+      "definition": "Protocol grade 4",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "lt": 0.5
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "plt": {
+    "prompt": "Day 1 platelets",
+    "inputs": [
+     {
+      "id": "plt",
+      "label": "Platelets",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "GIFOLFOX",
+     "page": 5
+    },
+    "levels": [
+     {
+      "key": "g1",
+      "label": "75 or more",
+      "definition": "Protocol grade 1",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "gte": 75
+        }
+       ]
+      }
+     },
+     {
+      "key": "g2",
+      "label": "50 to under 75",
+      "definition": "Protocol grade 2",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "gte": 50,
+         "lt": 75
+        }
+       ]
+      }
+     },
+     {
+      "key": "g3",
+      "label": "10 to under 50",
+      "definition": "Protocol grade 3",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "gte": 10,
+         "lt": 50
+        }
+       ]
+      }
+     },
+     {
+      "key": "g4",
+      "label": "Under 10",
+      "definition": "Protocol grade 4",
+      "test": {
+       "all": [
+        {
+         "input": "plt",
+         "lt": 10
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "labNotes": {
+   "cbc": [
+    {
+     "label": "Counts",
+     "text": "This protocol doses ANC and platelets in separate tables. Use the 'Neutrophils (ANC) on day 1' and 'Platelets on day 1' pages.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    }
+   ],
+   "renal": [
+    {
+     "label": "Kidney",
+     "text": "No kidney dose table. Interrupt oxaliplatin if hemolytic uremic syndrome is suspected (hematocrit under 25%, platelets under 100, creatinine 135 micromol/L or more); stop it permanently if confirmed.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 8
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "rules": {
+   "anc": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "levels": [
+      "g1"
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "levels": [
+      "g2"
+     ],
+     "action": "Hold",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 2 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "g3",
+      "g4"
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 2 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then oxaliplatin down 1 level (oxaliplatin 85 → 65 → 50 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "g3"
+     ],
+     "action": "Hold",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 2 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same fluorouracil dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "g4"
+     ],
+     "action": "Hold, then omit push and −1 infusion",
+     "detail": "ANC under 1.2 on day 1. Hold treatment; recheck weekly, up to 2 times. Once ANC is 1.2 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then omit the IV push and reduce the infusion 1 level (push 400 → 320 → 200 mg/m², infusion 2400 → 2000 → 1600 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "levels": [
+      "g2",
+      "g3",
+      "g4"
+     ],
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "plt": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "levels": [
+      "g1"
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "levels": [
+      "g2"
+     ],
+     "action": "Hold",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 2 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "g3"
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 2 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then oxaliplatin down 1 level (oxaliplatin 85 → 65 → 50 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "g4"
+     ],
+     "action": "Hold, then −2 levels",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 2 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then oxaliplatin down 2 levels (oxaliplatin 85 → 65 → 50 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "g3",
+      "g4"
+     ],
+     "action": "Hold",
+     "detail": "Platelets under 75 on day 1. Hold treatment; recheck weekly, up to 2 times. Once platelets are 75 or more, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same fluorouracil dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 5
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "levels": [
+      "g2",
+      "g3",
+      "g4"
+     ],
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "gi": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "grades": [
+      1
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      2
+     ],
+     "action": "Hold",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "action": "Hold",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same oxaliplatin dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "grades": [
+      3
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then push and infusion down 1 level (push 400 → 320 → 200 mg/m², infusion 2400 → 2000 → 1600 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      4
+     ],
+     "action": "Hold, then −1 level",
+     "detail": "Diarrhea grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then oxaliplatin, push and infusion down 1 level (oxaliplatin 85 → 65 → 50 mg/m²; push 400 → 320 → 200 mg/m², infusion 2400 → 2000 → 1600 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "grades": [
+      2,
+      3,
+      4
+     ],
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "mouth": [
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "grades": [
+      0,
+      1
+     ],
+     "condition": "Grade 0 to 1",
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      2
+     ],
+     "condition": "Grade 2: painful but can eat",
+     "action": "Hold",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3: cannot eat",
+     "action": "Hold",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then: same oxaliplatin dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3: cannot eat",
+     "action": "Hold, then −1 level",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then push and infusion down 1 level (push 400 → 320 → 200 mg/m², infusion 2400 → 2000 → 1600 mg/m²). After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin",
+      "fluorouracil"
+     ],
+     "grades": [
+      4
+     ],
+     "condition": "Grade 4: mucosal necrosis or needs enteral support",
+     "action": "Hold, then −1 level",
+     "detail": "Stomatitis grade 2 or more on day 1. Hold treatment; recheck weekly, up to 2 times. Once under grade 2, resume at the dose level for the worst result during the delay. Still not there after 2 weeks: discontinue. Then oxaliplatin, push and infusion down 1 level. After level −2: 20% less than the previous level, or consider stopping.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 6
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "leucovorin"
+     ],
+     "grades": [
+      2,
+      3,
+      4
+     ],
+     "condition": "Grade 2 or more",
+     "action": "Hold",
+     "detail": "Treatment is held. Leucovorin has no dose modifications. If the fluorouracil push is omitted, leucovorin may be omitted or given as 20 mg/m² IV push; if oxaliplatin is omitted, it may be given as 20 mg/m² IV push.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 3
+     },
+     "status": "unchecked"
+    }
+   ],
+   "nerve": [
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      1
+     ],
+     "action": "Maintain",
+     "detail": "Same dose level, whatever the duration.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      2
+     ],
+     "condition": "Lasting 1 to 7 days, or more than 7 days",
+     "action": "Maintain",
+     "detail": "Same dose level.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      2
+     ],
+     "condition": "Still present at the start of the next cycle",
+     "action": "−1 level",
+     "detail": "Down 1 dose level (oxaliplatin 85 → 65 → 50 mg/m²).",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3, lasting 1 to 7 days or more than 7 days",
+     "action": "−1 level",
+     "detail": "Down 1 dose level the first time, and again the second time (oxaliplatin 85 → 65 → 50 mg/m²).",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      3
+     ],
+     "condition": "Grade 3, still present at the start of the next cycle",
+     "action": "Discontinue",
+     "detail": "After good recovery from grade 3 (not grade 4), re-challenge may be considered one level below the dose given when neuropathy developed.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      4
+     ],
+     "condition": "Grade 4",
+     "action": "Discontinue",
+     "detail": "Discontinue therapy.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "fluorouracil",
+      "leucovorin"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Your call",
+     "detail": "The neurotoxicity table covers oxaliplatin only.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 4
+     },
+     "status": "no_rule"
+    }
+   ],
+   "infusion": [
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "mild"
+     ],
+     "action": "Continue with premedication",
+     "detail": "Grade 1 or 2 acute hypersensitivity: no oxaliplatin dose change. Continue with standard hypersensitivity premedication, and consider slowing the infusion from 2 hours to 4 to 6 hours.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 7
+     },
+     "status": "unchecked"
+    }
+   ],
+   "lung": [
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Interrupt",
+     "detail": "Interrupt oxaliplatin if symptoms suggest pulmonary fibrosis: non-productive cough, dyspnea, crackles, hypoxia, tachypnea or infiltrates on imaging. Discontinue if confirmed.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 8
+     },
+     "status": "unchecked"
+    }
+   ],
+   "cardiac": [
+    {
+     "drugs": [
+      "fluorouracil"
+     ],
+     "levels": [
+      "any"
+     ],
+     "action": "Stop",
+     "detail": "Cardiac symptoms, including signs of ischemia or arrhythmia, are an indication to discontinue. Urgent cardiac assessment. Re-challenge with fluorouracil or capecitabine is generally not recommended. Record it in the allergy profile.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 8
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "oxaliplatin"
+     ],
+     "levels": [
+      "any"
+     ],
+     "condition": "If QT prolongation",
+     "action": "Stop",
+     "detail": "Discontinue oxaliplatin if QT prolongation occurs.",
+     "src": {
+      "id": "GIFOLFOX",
+      "page": 7
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "management": {
+   "nausea": {
+    "*": [
+     {
+      "label": "This regimen",
+      "text": "Moderately emetogenic: use SCNAUSEA.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "gi": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "This protocol grades diarrhea by its own table: grade 1, 2 to 3 more stools a day; grade 2, 4 to 6 or nocturnal stools; grade 3, 7 to 9, incontinence or malabsorption; grade 4, 10 or more, grossly bloody ostomy output, needing parenteral support, or dehydration.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Diarrhea",
+      "text": "Patients should report mild diarrhea lasting over 24 hours or moderate diarrhea. Loperamide for mild diarrhea. Diarrhea can raise the INR on warfarin.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 8
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "DPD deficiency",
+      "text": "Severe, unexpected diarrhea, stomatitis, neutropenia or neurotoxicity can reflect DPD deficiency (about 3% of people).",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 8
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "mouth": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "Grade 1: painless ulcers, redness or mild soreness. Grade 2: painful but can eat. Grade 3: painful and cannot eat. Grade 4: mucosal necrosis or needs enteral support.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 6
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "No ice chips",
+      "text": "Do not use cryotherapy: it can worsen oxaliplatin throat dysesthesia.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "nerve": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "Grade 1: short-lived paresthesias that resolve, no effect on function. Grade 2: interferes with function but not ADL. Grade 3: pain or impairment that interferes with ADL. Grade 4: persistent, disabling or life-threatening.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Throat dysesthesia",
+      "text": "Pharyngo-laryngeal dysesthesia: same dose level. If it happens during the infusion, stop, check oxygen saturation, give an anxiolytic if normal, and restart slower; lengthen the infusion in later cycles. Avoid cold drinks and cold air for 3 to 5 days after oxaliplatin.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "anc": {
+    "*": [
+     {
+      "label": "If febrile",
+      "text": "Assess fever or other signs of infection promptly and treat aggressively.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 8
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "infusion": {
+    "*": [
+     {
+      "label": "Premedication",
+      "text": "After a grade 1 or 2 reaction: dexamethasone 20 mg IV 45 minutes before oxaliplatin; diphenhydrAMINE 50 mg IV and famotidine 20 mg IV 30 minutes before.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 2
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Hypersensitivity or throat dysesthesia?",
+      "text": "Hypersensitivity: bronchospasm, laryngospasm, low oxygen saturation, itch; treat with oxygen, steroids, epinephrine, bronchodilators. Throat dysesthesia: normal saturation, cold-triggered, trouble swallowing; anxiolytic and observation.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "cardiac": {
+    "*": [
+     {
+      "label": "QT",
+      "text": "Correct electrolytes before treatment. ECG at baseline and periodically with cardiac disease, arrhythmia, QT-prolonging drugs or electrolyte problems.",
+      "src": {
+       "id": "GIFOLFOX",
+       "page": 7
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  }
+ },
+ "GIAJCAP": {
+  "code": "GIAJCAP",
+  "title": "Adjuvant capecitabine",
+  "site": "Colorectal",
+  "schedule": "Days 1 to 14 every 21 days for 8 cycles",
+  "source": "GIAJCAP",
+  "revised": "2025-11-01",
+  "drugs": [
+   {
+    "id": "capecitabine",
+    "name": "Capecitabine"
+   }
+  ],
+  "specificTables": [
+   "cbc",
+   "renal",
+   "handfoot",
+   "liver"
+  ],
+  "general": [
+   {
+    "drugs": [
+     "capecitabine"
+    ],
+    "minGrade": 0,
+    "maxGrade": 1,
+    "action": "100%",
+    "detail": "Full dose.",
+    "src": {
+     "id": "GIAJCAP",
+     "page": 3
+    },
+    "status": "unchecked"
+   },
+   {
+    "drugs": [
+     "capecitabine"
+    ],
+    "minGrade": 2,
+    "maxGrade": 2,
+    "action": "Delay",
+    "detail": "Stop now and wait until grade 0 to 1. Do not make up missed doses. Then by event: 1st, 100%; 2nd, 75%; 3rd, 50%; 4th, discontinue.",
+    "src": {
+     "id": "GIAJCAP",
+     "page": 3
+    },
+    "status": "unchecked"
+   },
+   {
+    "drugs": [
+     "capecitabine"
+    ],
+    "minGrade": 3,
+    "maxGrade": 3,
+    "action": "Delay",
+    "detail": "Stop now and wait until grade 0 to 1. Do not make up missed doses. Then by event: 1st, 75%; 2nd, 50%; 3rd, discontinue.",
+    "src": {
+     "id": "GIAJCAP",
+     "page": 3
+    },
+    "status": "unchecked"
+   },
+   {
+    "drugs": [
+     "capecitabine"
+    ],
+    "minGrade": 4,
+    "maxGrade": 4,
+    "action": "Discontinue or delay",
+    "detail": "1st event: discontinue, or delay then 50%. 2nd event: discontinue.",
+    "src": {
+     "id": "GIAJCAP",
+     "page": 3
+    },
+    "status": "unchecked"
+   }
+  ],
+  "labTables": {
+   "cbc": {
+    "prompt": "Day 1 counts",
+    "pick": "worst",
+    "inputs": [
+     {
+      "id": "anc",
+      "label": "ANC",
+      "unit": "× 10⁹/L"
+     },
+     {
+      "id": "plt",
+      "label": "Platelets",
+      "unit": "× 10⁹/L"
+     }
+    ],
+    "src": {
+     "id": "GIAJCAP",
+     "page": 2
+    },
+    "levels": [
+     {
+      "key": "meets",
+      "label": "Meets",
+      "definition": "ANC 1.5 or more, and platelets 75 or more",
+      "test": {
+       "all": [
+        {
+         "input": "anc",
+         "gte": 1.5
+        },
+        {
+         "input": "plt",
+         "gte": 75
+        }
+       ]
+      }
+     },
+     {
+      "key": "b2",
+      "label": "Mild",
+      "definition": "ANC 1.0 to under 1.5, or platelets 50 to under 75",
+      "test": {
+       "any": [
+        {
+         "input": "anc",
+         "gte": 1.0,
+         "lt": 1.5
+        },
+        {
+         "input": "plt",
+         "gte": 50,
+         "lt": 75
+        }
+       ]
+      }
+     },
+     {
+      "key": "b3",
+      "label": "Moderate",
+      "definition": "ANC 0.5 to under 1.0, or platelets 25 to under 50",
+      "test": {
+       "any": [
+        {
+         "input": "anc",
+         "gte": 0.5,
+         "lt": 1.0
+        },
+        {
+         "input": "plt",
+         "gte": 25,
+         "lt": 50
+        }
+       ]
+      }
+     },
+     {
+      "key": "b4",
+      "label": "Severe",
+      "definition": "ANC under 0.5, or platelets under 25",
+      "test": {
+       "any": [
+        {
+         "input": "anc",
+         "lt": 0.5
+        },
+        {
+         "input": "plt",
+         "lt": 25
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "renal": {
+    "prompt": "Calculated creatinine clearance (Cockcroft-Gault)",
+    "inputs": [
+     {
+      "id": "crcl",
+      "label": "CrCl",
+      "unit": "mL/min"
+     }
+    ],
+    "src": {
+     "id": "GIAJCAP",
+     "page": 3
+    },
+    "levels": [
+     {
+      "key": "gt50",
+      "label": "Over 50",
+      "definition": "CrCl over 50 mL/min",
+      "test": {
+       "all": [
+        {
+         "input": "crcl",
+         "gt": 50
+        }
+       ]
+      }
+     },
+     {
+      "key": "30to50",
+      "label": "30 to 50",
+      "definition": "CrCl 30 to 50 mL/min",
+      "test": {
+       "all": [
+        {
+         "input": "crcl",
+         "gte": 30,
+         "lte": 50
+        }
+       ]
+      }
+     },
+     {
+      "key": "lt30",
+      "label": "Under 30",
+      "definition": "CrCl under 30 mL/min",
+      "test": {
+       "all": [
+        {
+         "input": "crcl",
+         "lt": 30
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "rules": {
+   "cbc": [
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "meets"
+     ],
+     "action": "100%",
+     "detail": "Full dose.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "b2"
+     ],
+     "action": "Delay",
+     "detail": "Delay until ANC 1.5 or more and platelets 75 or more. Then by event: 1st, 100%; 2nd, 75%; 3rd, 50%; 4th, discontinue.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "b3"
+     ],
+     "action": "Delay",
+     "detail": "Delay until ANC 1.5 or more and platelets 75 or more. Then by event: 1st, 75%; 2nd, 50%; 3rd, discontinue.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "b4"
+     ],
+     "action": "Discontinue or delay",
+     "detail": "1st event: discontinue, or delay until ANC 1.5 or more and platelets 75 or more, then 50%. 2nd event: discontinue.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    }
+   ],
+   "renal": [
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "gt50"
+     ],
+     "action": "100%",
+     "detail": "Full dose.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "30to50"
+     ],
+     "action": "75%",
+     "detail": "75% dose.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 3
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "lt30"
+     ],
+     "action": "Stop",
+     "detail": "0%: do not give. CrCl under 30 is also an exclusion.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": "1, 3"
+     },
+     "status": "unchecked"
+    }
+   ],
+   "handfoot": [
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "grades": [
+      1
+     ],
+     "action": "100%",
+     "detail": "Full dose.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "grades": [
+      2
+     ],
+     "action": "Delay",
+     "detail": "Stop now and wait until grade 0 to 1. Do not make up missed doses. Then by event: 1st, 100%; 2nd, 75%; 3rd, 50%; 4th, discontinue.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    },
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "grades": [
+      3
+     ],
+     "action": "Delay",
+     "detail": "Stop now and wait until grade 0 to 1. Do not make up missed doses. Then by event: 1st, 75%; 2nd, discontinue or delay then 50%; 3rd, discontinue.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 2
+     },
+     "status": "unchecked"
+    }
+   ],
+   "liver": [
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "grades": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "action": "Your call",
+     "detail": "Dose modification may be required. Capecitabine has not been studied in severe hepatic dysfunction; the protocol lists bilirubin over 50 micromol/L as a caution. The grades on this page are SCIMMUNE's, for immune hepatitis.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": "1, 3"
+     },
+     "status": "no_rule"
+    }
+   ],
+   "cardiac": [
+    {
+     "drugs": [
+      "capecitabine"
+     ],
+     "levels": [
+      "any"
+     ],
+     "action": "Stop",
+     "detail": "Cardiac symptoms, including signs of ischemia or arrhythmia, are an indication to discontinue. Urgent cardiac assessment. Re-challenge with capecitabine or fluorouracil is generally not recommended. Record it in the allergy profile.",
+     "src": {
+      "id": "GIAJCAP",
+      "page": 4
+     },
+     "status": "unchecked"
+    }
+   ]
+  },
+  "management": {
+   "gi": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "This protocol grades diarrhea by its own table: grade 0 to 1, 2 to 3 more stools a day or nocturnal stools; grade 2, 4 to 6; grade 3, 7 to 9, incontinence or malabsorption; grade 4, 10 or more, grossly bloody, needing parenteral support, or dehydration.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 3
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Diarrhea",
+      "text": "Moderate diarrhea, or mild lasting over 24 hours: stop capecitabine until the physician directs. Loperamide for mild diarrhea. Diarrhea can raise the INR on warfarin.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 4
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "DPD deficiency",
+      "text": "Severe, unexpected diarrhea, stomatitis, neutropenia or neurotoxicity can reflect DPD deficiency (about 3% of people).",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "nausea": {
+    "*": [
+     {
+      "label": "This regimen",
+      "text": "Low emetogenic: use SCNAUSEA.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 1
+      },
+      "status": "unchecked"
+     },
+     {
+      "label": "Protocol grades",
+      "text": "Grade 0 to 1: 1 vomit a day but can eat. Grade 2: 2 to 5 a day, eating less. Grade 3: 6 to 10 a day, cannot eat. Grade 4: 10 or more, or needs parenteral support.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "mouth": {
+    "*": [
+     {
+      "label": "Protocol grades",
+      "text": "Grade 0 to 1: painless ulcers, redness or mild soreness. Grade 2: painful but can eat. Grade 3: painful and cannot eat. Grade 4: mucosal necrosis, needs parenteral support.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 3
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "cbc": {
+    "*": [
+     {
+      "label": "If febrile",
+      "text": "Assess fever or other signs of infection promptly and treat aggressively.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "handfoot": {
+    "*": [
+     {
+      "label": "Missed doses",
+      "text": "If treatment is interrupted, keep the original stop and start dates; do not make up missed doses.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 2
+      },
+      "status": "unchecked"
+     }
+    ]
+   },
+   "renal": {
+    "*": [
+     {
+      "label": "Cockcroft-Gault",
+      "text": "CrCl = N × (140 − age) × weight (kg) ÷ creatinine (micromol/L). N = 1.23 for men, 1.04 for women.",
+      "src": {
+       "id": "GIAJCAP",
+       "page": 4
+      },
+      "status": "unchecked"
+     }
+    ]
+   }
+  }
+ }
+}

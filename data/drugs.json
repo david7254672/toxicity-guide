@@ -1,0 +1,210 @@
+{
+ "pembrolizumab": {
+  "class": "checkpoint-inhibitor",
+  "source": "CDM_PEMBROLIZUMAB",
+  "revised": "2026-11-01",
+  "status": "unchecked",
+  "note": "Selected rows only. Taste and hearing were not in the table.",
+  "sideEffects": [
+   {
+    "effect": "nausea",
+    "percent": "8-30"
+   },
+   {
+    "effect": "vomiting",
+    "percent": "3-16"
+   },
+   {
+    "effect": "constipation",
+    "percent": "5-21"
+   },
+   {
+    "effect": "diarrhea",
+    "percent": "11-20"
+   },
+   {
+    "effect": "abdominal pain",
+    "percent": "3-12"
+   },
+   {
+    "effect": "dry mouth",
+    "percent": "2"
+   },
+   {
+    "effect": "appetite decrease",
+    "percent": "6-26"
+   },
+   {
+    "effect": "fatigue",
+    "percent": "33-47"
+   },
+   {
+    "effect": "asthenia",
+    "percent": "6-7"
+   },
+   {
+    "effect": "peripheral edema",
+    "percent": "4-17"
+   },
+   {
+    "effect": "pyrexia",
+    "percent": "3-12"
+   },
+   {
+    "effect": "arthralgia",
+    "percent": "14-20"
+   },
+   {
+    "effect": "myalgia",
+    "percent": "5-14"
+   },
+   {
+    "effect": "headache",
+    "percent": "4-16"
+   },
+   {
+    "effect": "dizziness",
+    "percent": "2-11"
+   },
+   {
+    "effect": "peripheral neuropathy",
+    "percent": "1-4"
+   },
+   {
+    "effect": "cough",
+    "percent": "7-30"
+   },
+   {
+    "effect": "dyspnea",
+    "percent": "8-23"
+   },
+   {
+    "effect": "pneumonitis",
+    "percent": "1-4"
+   },
+   {
+    "effect": "colitis",
+    "percent": "1"
+   },
+   {
+    "effect": "hepatitis",
+    "percent": "1"
+   },
+   {
+    "effect": "nephritis",
+    "percent": "<1"
+   },
+   {
+    "effect": "hypothyroidism",
+    "percent": "4-9"
+   },
+   {
+    "effect": "hyperthyroidism",
+    "percent": "1-2"
+   },
+   {
+    "effect": "hypophysitis",
+    "percent": "1-2"
+   },
+   {
+    "effect": "rash",
+    "percent": "1-29"
+   },
+   {
+    "effect": "pruritus",
+    "percent": "12-30"
+   },
+   {
+    "effect": "vitiligo",
+    "percent": "9-11"
+   },
+   {
+    "effect": "dry eye",
+    "percent": "2"
+   },
+   {
+    "effect": "uveitis",
+    "percent": "<1"
+   },
+   {
+    "effect": "insomnia",
+    "percent": "14"
+   },
+   {
+    "effect": "myocarditis",
+    "percent": "1"
+   },
+   {
+    "effect": "infusion reaction",
+    "percent": "<1"
+   }
+  ]
+ },
+ "cisplatin": {
+  "class": "platinum",
+  "source": "CDM_CISPLATIN",
+  "status": "unchecked",
+  "note": "Read from a search extract that may be years old. Re-extract from the current PDF.",
+  "sideEffects": [
+   {
+    "effect": "ototoxicity",
+    "percent": "31"
+   },
+   {
+    "effect": "nephrotoxicity",
+    "percent": "28-36"
+   },
+   {
+    "effect": "loss of taste",
+    "percent": null
+   },
+   {
+    "effect": "peripheral neuropathy",
+    "percent": null
+   },
+   {
+    "effect": "electrolyte disturbances",
+    "percent": null
+   },
+   {
+    "effect": "stomatitis",
+    "percent": null
+   }
+  ]
+ },
+ "pemetrexed": {
+  "class": "antifolate",
+  "source": "CCO_PEMETREXED",
+  "status": "unchecked",
+  "note": "The BC Cancer monograph could not be opened. These figures are from the Cancer Care Ontario drug monograph, pemetrexed alone: https://www.cancercareontario.ca/system/files_force/pemetrexed.pdf?download=1",
+  "sideEffects": [
+   {
+    "effect": "fatigue",
+    "percent": "34"
+   },
+   {
+    "effect": "nausea or vomiting",
+    "percent": "31"
+   },
+   {
+    "effect": "myelosuppression",
+    "percent": "15"
+   },
+   {
+    "effect": "raised liver tests",
+    "percent": "10"
+   },
+   {
+    "effect": "edema",
+    "percent": "8"
+   }
+  ]
+ },
+ "carboplatin": {
+  "class": "platinum",
+  "source": null,
+  "status": "not_started",
+  "note": "Monograph: https://www.bccancer.bc.ca/drug-database-site/Drug%20Index/Carboplatin_monograph.pdf",
+  "sideEffects": []
+ }
+}
