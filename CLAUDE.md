@@ -13,5 +13,5 @@ A personal clinical reference for David, a hematologist-oncologist in BC. Pick a
 - Show unchecked content with a visible label.
 - No patient data anywhere: no names, no identifiers, no saved entries, nothing in URLs, logs or storage.
 - This is a separate app from Hem-Onc Calc. Do not change the calculator unless David asks for that specific change.
-- Do not publish or push to a public site until David says where it should live.
+- The app lives in the public repo github.com/david7254672/toxicity-guide, served by GitHub Pages at https://david7254672.github.io/toxicity-guide/ (David, 20 Dec 2026). Commit and push only when David asks. Never commit the source PDFs.
 - Design for a phone first: large touch targets, readable text, usable offline.
